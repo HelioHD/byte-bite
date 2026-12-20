@@ -4,10 +4,13 @@ import { Header } from "./components/Header";
 import { RestaurantMap } from "./components/RestaurantMap";
 import { RestaurantList } from "./components/RestaurantList";
 import { Wishlist } from "./components/Wishlist";
-import { visitedRestaurants, wishlistRestaurants } from "./data/restaurants";
+import reviews from "./data/reviews.json";
 import { applyThemeToDocument } from "./theme/theme";
 
 const LIST_SCROLL_BREAKPOINT = "(max-width: 960px)";
+
+const visitedRestaurants = reviews.filter((review) => review.status === "visited");
+const wishlistRestaurants = reviews.filter((review) => review.status === "wishlist");
 
 function App() {
   useLayoutEffect(() => {
