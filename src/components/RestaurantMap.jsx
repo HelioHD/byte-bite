@@ -64,7 +64,14 @@ export function RestaurantMap({ restaurants, selectedRestaurantId, onSelectResta
 
   return (
     <div className="map-wrapper">
-      <MapContainer center={center} zoom={12} maxZoom={19} scrollWheelZoom className="map">
+      <MapContainer
+        center={center}
+        zoom={12}
+        maxZoom={19}
+        scrollWheelZoom
+        dragging={!L.Browser.mobile}
+        className="map"
+      >
         <VectorBasemap />
 
         <MarkerClusterGroup
