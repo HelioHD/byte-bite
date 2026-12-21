@@ -1250,22 +1250,6 @@
     "wazeUrl": "https://www.waze.com/ul?ll=-15.7946705,-47.8925753&navigate=yes"
   },
   {
-    "id": "ambar",
-    "name": "Ambar",
-    "category": "Restaurante",
-    "neighborhood": "Asa Norte",
-    "status": "wishlist",
-    "description": "Restaurante pra uma refeição completa.",
-    "imageUrl": "/images/restaurants/ambar.jpg",
-    "mapLogoUrl": "/images/restaurants/ambar.jpg",
-    "coordinates": {
-      "lat": -15.798786,
-      "lng": -47.8831396
-    },
-    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Ambar%2C%20Asa%20Norte%2C%20Bras%C3%ADlia%2C%20DF",
-    "wazeUrl": "https://www.waze.com/ul?ll=-15.798786,-47.8831396&navigate=yes"
-  },
-  {
     "id": "espelunca",
     "name": "Espelunca",
     "category": "Bar",
@@ -1760,5 +1744,23 @@
     },
     "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Caju%20Lim%C3%A3o%2C%20Asa%20Norte%2C%20Bras%C3%ADlia%2C%20DF",
     "wazeUrl": "https://www.waze.com/ul?ll=-15.783538,-47.8786926&navigate=yes"
+  },
+  {
+    "id": "ambar",
+    "name": "Ambar",
+    "category": "Bar",
+    "neighborhood": "Asa Norte",
+    "status": "visited",
+    "rating": 5,
+    "description": "Bar descontraído com música ao vivo, drinks e comidinhas",
+    "review": "Cara foi ótimo ir no âmbar, ambiente bem tranquilo e com uma galera bem gente boa! Drinks bons e comida boa também. Ali eu senti segurança pra estacionar o carro tranquilo mas é setor bancário sul né tem que tomar cuidado onde estacionar. Ah e o preço é honesto!",
+    "imageUrl": "/images/restaurants/ambar.jpg",
+    "mapLogoUrl": "/images/restaurants/ambar.jpg",
+    "coordinates": {
+      "lat": -15.798786,
+      "lng": -47.8831396
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Ambar%2C%20Asa%20Norte%2C%20Bras%C3%ADlia%2C%20DF",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.798786,-47.8831396&navigate=yes"
   }
 ]
