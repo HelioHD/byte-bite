@@ -1,8 +1,87 @@
-# React + Vite
+# Byte & Bite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**English** · [Português](README-pt-BR.md)
 
-Currently, two official plugins are available:
+Restaurant, bar and café reviews from Brasília, by [@reviews_do_helio](https://instagram.com/reviews_do_helio).
+One codebase, two targets: the website and an Android app.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Map** with clustered pins (Leaflet + MapLibre vector tiles from OpenFreeMap).
+- **List** with category filters, plus a "want to go" list.
+- **Each review** opens Google Maps or Waze.
+
+All data lives in [`src/data/reviews.json`](src/data/reviews.json); photos are in `public/images`.
+
+## Running the site
+
+```bash
+npm install
+npm start          # dev server
+npm run build      # production build in build/
+```
+
+## Android app
+
+The app is the same React build wrapped by [Capacitor 7](https://capacitorjs.com/). Reviews and photos ship
+inside the APK, so the list and the reviews work offline; only the map tiles need internet. On start the app
+also fetches `/reviews.json` from the site (copied into the build by `postbuild`), so reviews posted after the
+APK was built show up without reinstalling. Their photos load from the site.
+
+```bash
+npm run build
+npx cap sync android
+cd android && ./gradlew assembleDebug    # needs JDK 21 (Android Studio's jbr works)
+# APK: android/app/build/outputs/apk/debug/app-debug.apk
+```
+
+The icon and splash come from `assets/` (the pixel "&" of the logo on the brand blue), generated with
+`npx capacitor-assets generate --android`.
+
+## Posting reviews from the app
+
+Only the Android app can post, and only on a phone that already holds a token: there the header shows
+**+ Postar review**. Anyone else who installs the APK never sees it. The first setup opens by **tapping the logo
+7 times** within 3 seconds. There is no server: the app commits straight to this repository through the GitHub
+API, and Vercel rebuilds the site on the push.
+
+1. Create a **fine-grained token** at github.com → Settings → Developer settings → Personal access tokens.
+   Repository access: **only `byte-bite`**. Permissions: **Contents → Read and write**, nothing else.
+2. Tap the logo 7 times and paste the token, once. It is stored with
+   [`@capgo/capacitor-native-biometric`](https://github.com/Cap-go/capacitor-native-biometric), encrypted by an
+   Android Keystore key, and the app asks for the fingerprint (or the screen lock) before saving or using it.
+3. Fill in the form: a new place, or one from the "want to go" list. The app takes the photo (camera or
+   gallery) and the GPS position.
+4. **Publish** makes one commit with the photo in `public/images/restaurants/` and the updated
+   `src/data/reviews.json`. If the branch moved in between, it retries once on top of the new head.
+
+What the app does with the data:
+
+- The photo is re-encoded to JPEG, 1280 px on the long side, which also **drops the EXIF** (camera GPS included).
+- Each photo gets a new file name (`<id>-<time>.jpg`), so an old copy inside the APK or in a cache never hides it.
+- A new review goes to the end of the list; a reviewed "want to go" place keeps its id and links and also moves
+  to the end. Google Maps and Waze links are built from the name and the GPS.
+- The form is saved on the phone while you type, so a closed app or a failed publish keeps the draft.
+- Capacitor's bridge logging is off (`loggingBehavior: "none"`). In debug builds it prints every plugin call
+  with its arguments to logcat, and that would include the token.
+
+Limits, stated plainly:
+
+- The fingerprint check is done by the app; the Keystore key itself does not require it. Someone with the
+  unlocked phone and a rooted device could read the token. The token can only write to this one repository.
+- The app cannot tell, when the token is saved, whether it has write access: a token without it is only
+  rejected on the first publish, with a message saying which permission is missing.
+- Right after publishing, the site takes about 2 minutes to rebuild. Reopening the app in that window shows the
+  old list until the deploy finishes.
+
+Tests: `CI=true npm test` covers the draft rules and the commit sequence against a fake GitHub API.
+
+### Why these choices
+
+| Decision | Choice | Rejected | Reason |
+|---|---|---|---|
+| App shell | **Capacitor** | React Native, PWA only | reuses the site as-is; a real APK that installs and runs offline |
+| Capacitor version | **7** | 9 | 9 requires Node 24; 7 builds on the current toolchain |
+| Edge-to-edge | **`adjustMarginsForEdgeToEdge: force`** + blue window background | CSS safe-area insets | Android 15+ draws the app under the status bar; the WebView does not report the insets reliably |
+| Posting reviews | **app commits to the repo via the GitHub API** | own API + database (`byte-bite-api`) | no server to host or pay for; git keeps the history of every review |
+| Token | **fine-grained token, one repo, Contents only** | GitHub App with device flow | one-time setup; the token can touch nothing else |
+| Commit | **Git Data API, one commit for photo + JSON** | Contents API, one commit per file | the site never deploys a review without its photo |
+| Map on touch screens | **two fingers to move**, one finger scrolls the page | always draggable | a full-width map trapped the page scroll on phones |

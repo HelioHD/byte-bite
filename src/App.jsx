@@ -1,23 +1,65 @@
-import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { Capacitor } from "@capacitor/core";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import "./App.css";
+import { AdminPanel } from "./admin/AdminPanel";
+import { hasToken } from "./admin/tokenStore";
 import { Header } from "./components/Header";
 import { RestaurantMap } from "./components/RestaurantMap";
 import { RestaurantList } from "./components/RestaurantList";
 import { Wishlist } from "./components/Wishlist";
-import { visitedRestaurants, wishlistRestaurants } from "./data/restaurants";
+import { useReviews } from "./data/useReviews";
 import { applyThemeToDocument } from "./theme/theme";
 
 const LIST_SCROLL_BREAKPOINT = "(max-width: 960px)";
+const isNative = Capacitor.isNativePlatform();
+const SECRET_TAPS = 7;
+const SECRET_WINDOW_MS = 3000;
 
 function App() {
   useLayoutEffect(() => {
     applyThemeToDocument();
   }, []);
+  const { reviews, replaceReviews } = useReviews();
   const listPanelRef = useRef(null);
   const [view, setView] = useState("visited");
   const [selectedCategory, setSelectedCategory] = useState("Todos");
   const [wishlistCategory, setWishlistCategory] = useState("Todos");
-  const [selectedRestaurantId, setSelectedRestaurantId] = useState(visitedRestaurants[0].id);
+  const [selectedRestaurantId, setSelectedRestaurantId] = useState(null);
+  const [adminOpen, setAdminOpen] = useState(false);
+  const [canPost, setCanPost] = useState(false);
+  const logoTapsRef = useRef([]);
+
+  // The post button only shows on a phone that already holds a token; the first setup hides behind
+  // tapping the logo, so people who install the APK never meet the admin screen.
+  useEffect(() => {
+    if (isNative && !adminOpen) hasToken().then(setCanPost);
+  }, [adminOpen]);
+
+  const handleLogoTap = useCallback(() => {
+    if (!isNative) return;
+    const now = Date.now();
+    const recent = [...logoTapsRef.current.filter((time) => now - time < SECRET_WINDOW_MS), now];
+    logoTapsRef.current = recent;
+    if (recent.length >= SECRET_TAPS) {
+      logoTapsRef.current = [];
+      setAdminOpen(true);
+    }
+  }, []);
+
+  const visitedRestaurants = useMemo(() => reviews.filter((review) => review.status === "visited"), [reviews]);
+  const wishlistRestaurants = useMemo(() => reviews.filter((review) => review.status === "wishlist"), [reviews]);
+
+  const closeAdmin = useCallback(() => setAdminOpen(false), []);
+
+  const handlePublished = useCallback(
+    (result, photoDataUrl) => {
+      replaceReviews(result.reviews, { entryId: result.entry.id, photoDataUrl });
+      setView("visited");
+      setSelectedCategory("Todos");
+      setSelectedRestaurantId(result.entry.id);
+    },
+    [replaceReviews]
+  );
 
   const handleSelectRestaurant = useCallback((id, options) => {
     setSelectedRestaurantId(id);
@@ -35,12 +77,12 @@ function App() {
 
   const categories = useMemo(
     () => ["Todos", ...new Set(visitedRestaurants.map((restaurant) => restaurant.category))],
-    []
+    [visitedRestaurants]
   );
 
   const wishlistCategories = useMemo(
     () => ["Todos", ...new Set(wishlistRestaurants.map((restaurant) => restaurant.category))],
-    []
+    [wishlistRestaurants]
   );
 
   const filteredWishlist = useMemo(() => {
@@ -48,7 +90,7 @@ function App() {
       return wishlistRestaurants;
     }
     return wishlistRestaurants.filter((restaurant) => restaurant.category === wishlistCategory);
-  }, [wishlistCategory]);
+  }, [wishlistCategory, wishlistRestaurants]);
 
   const filteredRestaurants = useMemo(() => {
     if (selectedCategory === "Todos") {
@@ -56,7 +98,7 @@ function App() {
     }
 
     return visitedRestaurants.filter((restaurant) => restaurant.category === selectedCategory);
-  }, [selectedCategory]);
+  }, [selectedCategory, visitedRestaurants]);
 
   const safeSelectedRestaurantId = useMemo(() => {
     const exists = filteredRestaurants.some((restaurant) => restaurant.id === selectedRestaurantId);
@@ -70,7 +112,7 @@ function App() {
 
   return (
     <main className="app">
-      <Header />
+      <Header onPostReview={canPost ? () => setAdminOpen(true) : undefined} onLogoTap={handleLogoTap} />
 
       <div className="view-tabs" role="tablist" aria-label="Trocar visualização">
         <button
@@ -125,6 +167,8 @@ function App() {
           />
         </section>
       )}
+
+      {adminOpen ? <AdminPanel reviews={reviews} onClose={closeAdmin} onPublished={handlePublished} /> : null}
     </main>
   );
 }

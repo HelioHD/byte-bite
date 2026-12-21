@@ -4,7 +4,7 @@ const AVATAR_SRC = `${process.env.PUBLIC_URL}/helio-avatar.png`;
 const CHARACTER_SRC = `${process.env.PUBLIC_URL}/characters.png`;
 const LOGO_SRC = `${process.env.PUBLIC_URL}/byte-bite-logo.png`;
 
-export function Header() {
+export function Header({ onPostReview, onLogoTap }) {
   const [characterArtLoaded, setCharacterArtLoaded] = useState(true);
   const [logoOk, setLogoOk] = useState(true);
 
@@ -12,7 +12,7 @@ export function Header() {
     <header className="header">
       <div className="header__row">
         <div className="header__title-wrap">
-          <div className="header__logo-wrap">
+          <div className="header__logo-wrap" onClick={onLogoTap}>
             {logoOk ? (
               <img
                 src={LOGO_SRC}
@@ -65,6 +65,11 @@ export function Header() {
       </div>
 
       <div className="header__cta-row">
+        {onPostReview ? (
+          <button type="button" className="instagram-button post-review-button" onClick={onPostReview}>
+            + Postar review
+          </button>
+        ) : null}
         <a
           className="instagram-button"
           href="https://www.instagram.com/reviews_do_helio/"

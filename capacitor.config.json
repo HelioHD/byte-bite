@@ -1,0 +1,10 @@
+{
+  "appId": "com.helio.bytebite",
+  "appName": "Byte & Bite",
+  "webDir": "build",
+  "android": {
+    "backgroundColor": "#1200ff",
+    "adjustMarginsForEdgeToEdge": "force"
+  },
+  "loggingBehavior": "none"
+}
