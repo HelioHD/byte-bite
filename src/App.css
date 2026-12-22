@@ -1468,3 +1468,90 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ===== Página Baixar app ===== */
+a.view-tab {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.app-download {
+  max-width: 720px;
+  background: var(--surface);
+  color: var(--text);
+  border: var(--stroke) solid var(--panel-border);
+  box-shadow: var(--comic-shadow);
+  padding: 20px;
+}
+
+.app-download__lead {
+  margin: 0 0 20px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.app-download__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: min(280px, 100%);
+  padding: 16px 28px;
+  background: var(--accent);
+  color: var(--white);
+  border: var(--stroke) solid var(--border);
+  box-shadow: var(--comic-shadow);
+  font-family: "Archivo Black", "Bungee", sans-serif;
+  font-size: 1.05rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.app-download__button:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 4px 4px 0 var(--border);
+}
+
+.app-download__button:active {
+  transform: translate(4px, 4px);
+  box-shadow: 2px 2px 0 var(--border);
+}
+
+.app-download__meta {
+  margin: 12px 0 24px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.app-download__subtitle {
+  margin: 0 0 10px;
+  font-family: "Archivo Black", "Bungee", sans-serif;
+  font-weight: 400;
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.app-download__steps {
+  margin: 0 0 20px;
+  padding-left: 22px;
+  line-height: 1.5;
+}
+
+.app-download__steps li + li {
+  margin-top: 6px;
+}
+
+.app-download__note {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.app-download__note a {
+  color: var(--accent);
+  font-weight: 700;
+}

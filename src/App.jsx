@@ -21,7 +21,7 @@ function App() {
   }, []);
   const { reviews, replaceReviews } = useReviews();
   const listPanelRef = useRef(null);
-  const [view, setView] = useState("visited");
+  const [view, setView] = useState(() => (window.location.hash === "#quero-ir" ? "wishlist" : "visited"));
   const [selectedCategory, setSelectedCategory] = useState("Todos");
   const [wishlistCategory, setWishlistCategory] = useState("Todos");
   const [selectedRestaurantId, setSelectedRestaurantId] = useState(null);
@@ -133,6 +133,11 @@ function App() {
         >
           Quero ir ({wishlistRestaurants.length})
         </button>
+        {isNative ? null : (
+          <a className="view-tab" href="/app">
+            Baixar app
+          </a>
+        )}
       </div>
 
       {view === "visited" ? (
