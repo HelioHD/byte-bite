@@ -1,7 +1,7 @@
 {
   "name": "Byte & Bite",
   "short_name": "Byte & Bite",
-  "description": "Reviews de restaurantes do Hélio em Brasília, com mapa e lista.",
+  "description": "As notas e reviews do Hélio para restaurantes, bares e cafés de Brasília.",
   "lang": "pt-BR",
   "start_url": "/",
   "scope": "/",
