@@ -12,6 +12,8 @@ import { applyThemeToDocument } from "./theme/theme";
 
 const LIST_SCROLL_BREAKPOINT = "(max-width: 960px)";
 const isNative = Capacitor.isNativePlatform();
+const isInstalledWebApp =
+  window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
 const SECRET_TAPS = 7;
 const SECRET_WINDOW_MS = 3000;
 
@@ -133,7 +135,7 @@ function App() {
         >
           Quero ir ({wishlistRestaurants.length})
         </button>
-        {isNative ? null : (
+        {isNative || isInstalledWebApp ? null : (
           <a className="view-tab" href="/app">
             Baixar app
           </a>

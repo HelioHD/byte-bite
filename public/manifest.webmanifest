@@ -1,0 +1,16 @@
+{
+  "name": "Byte & Bite",
+  "short_name": "Byte & Bite",
+  "description": "Reviews de restaurantes do Hélio em Brasília, com mapa e lista.",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#1200ff",
+  "theme_color": "#1200ff",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

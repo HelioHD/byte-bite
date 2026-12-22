@@ -18,6 +18,10 @@ if (Capacitor.isNativePlatform()) {
   });
 }
 
+if (!Capacitor.isNativePlatform() && "serviceWorker" in navigator && process.env.NODE_ENV === "production") {
+  window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
+}
+
 const isDownloadPage = !Capacitor.isNativePlatform() && window.location.pathname.replace(/\/+$/, "") === "/app";
 if (isDownloadPage) applyThemeToDocument();
 

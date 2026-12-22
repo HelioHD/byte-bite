@@ -1555,3 +1555,22 @@ a.view-tab {
   color: var(--accent);
   font-weight: 700;
 }
+
+.app-download__platform {
+  padding-top: 18px;
+  margin-top: 18px;
+  border-top: 3px solid var(--border);
+}
+
+.app-download__platform .app-download__subtitle {
+  font-size: 1.15rem;
+  margin-bottom: 14px;
+}
+
+.app-download__platform .app-download__meta {
+  margin: 12px 0 16px;
+}
+
+.app-download__platform .app-download__subtitle + .app-download__meta {
+  margin-top: 0;
+}
