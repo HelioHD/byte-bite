@@ -6,5 +6,15 @@
     "backgroundColor": "#1200ff",
     "adjustMarginsForEdgeToEdge": "force"
   },
-  "loggingBehavior": "none"
+  "loggingBehavior": "none",
+  "plugins": {
+    "CapacitorUpdater": {
+      "autoUpdate": "off",
+      "statsUrl": "",
+      "channelUrl": "",
+      "updateUrl": "",
+      "appReadyTimeout": 30000,
+      "publicKey": "-----BEGIN RSA PUBLIC KEY-----\nMIIBCgKCAQEAp3omW9xhGv+Bdwww2fQwalUeSdFx2LV9LKq8O7XnV13laRECo6lX\nxhlb39KTtTzzKVHsue3bHmsDMTE71mNsgMIt5Mobk2lpM8b2vkSKxc+XO6STvY9o\nzFY5OZCeqkOp4fuFbxyhU3vtOk++hppMLrsWdBkN/PSd9wzfipS5xp6/ogixCEpy\nrUXQSjF3N5JFqFCGPk86vn1e5Fms2InQLz1A0cSaondDKO6y9oG0tJxmVhyc7vP4\nt2JZwIahXvoG1qpm1IeoC5PYf2hcSi76fibGi9C+NloLaf9hBYE9ghJb85Z1I7dt\n+1Z1861h78xuDDe1/nbqKMS74OLC/78VkQIDAQAB\n-----END RSA PUBLIC KEY-----\n"
+    }
+  }
 }

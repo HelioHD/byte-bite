@@ -11,6 +11,7 @@ import { Wishlist } from "./components/Wishlist";
 import { searchReviews } from "./data/searchReviews";
 import { useReviews } from "./data/useReviews";
 import { applyThemeToDocument } from "./theme/theme";
+import { startLiveUpdate } from "./updater/startLiveUpdate";
 
 const LIST_SCROLL_BREAKPOINT = "(max-width: 960px)";
 const isNative = Capacitor.isNativePlatform();
@@ -22,6 +23,9 @@ const SECRET_WINDOW_MS = 3000;
 function App() {
   useLayoutEffect(() => {
     applyThemeToDocument();
+  }, []);
+  useEffect(() => {
+    if (isNative) startLiveUpdate().catch(() => {});
   }, []);
   const { reviews, replaceReviews } = useReviews();
   const listPanelRef = useRef(null);

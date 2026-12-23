@@ -29,14 +29,36 @@ também busca o `/reviews.json` do site (copiado pro build pelo `postbuild`), en
 APK foi gerado aparece sem reinstalar. As fotos desses reviews vêm do site.
 
 ```bash
-npm run build
-npx cap sync android
-cd android && ./gradlew assembleDebug    # precisa de JDK 21 (o jbr do Android Studio serve)
+npm run app:apk    # precisa de JDK 21 (o jbr do Android Studio serve)
 # APK: android/app/build/outputs/apk/debug/app-debug.apk
 ```
 
 O ícone e a tela de abertura vêm de `assets/` (o "&" em pixel do logo sobre o azul da marca), gerados com
 `npx capacitor-assets generate --android`.
+
+## Atualizando os apps instalados
+
+Review novo ou editado chega sozinho no app. Mudança de tela e de código também: o app baixa em segundo plano um
+pacote assinado e troca na próxima vez que abrir, ou ao voltar depois de 10 minutos fora, nunca com o admin
+aberto. APK novo só pra mudança nativa (plugin, permissão, ícone).
+
+```bash
+npm run app:web    # gera, assina, escreve dist/web-<versão>.zip e public/app-update.json
+```
+
+O script mostra os dois passos pra publicar: subir o zip numa Release do GitHub e dar push no `app-update.json`.
+Só dar push no código do site não muda o app.
+
+- O app só abre pacote assinado com a chave privada em `~/.byte-bite/update-key.pem`, que fica fora do repositório.
+  Quem invadir o site ou o repo não consegue mandar código pros celulares. **Faz backup da chave**: sem ela, só dá
+  pra atualizar com APK novo.
+- Se a versão nova não abrir em 30 segundos, o app volta pra anterior e não tenta aquela de novo.
+- Quando o código web passar a precisar de algo nativo, aumenta o `MIN_NATIVE_BUILD` em `scripts/buildApp.mjs`
+  pra que os APKs antigos pulem essa atualização.
+- O número da versão no `app-update.json` não é assinado: quem controlar o site conseguiria oferecer de novo um
+  pacote antigo assinado, mas não um feito por ele.
+- Usa o [`@capgo/capacitor-updater`](https://github.com/Cap-go/capacitor-updater) sem o serviço da Capgo; as
+  estatísticas estão desligadas.
 
 ## Postando review pelo app
 

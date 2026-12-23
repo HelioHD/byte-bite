@@ -29,14 +29,36 @@ also fetches `/reviews.json` from the site (copied into the build by `postbuild`
 APK was built show up without reinstalling. Their photos load from the site.
 
 ```bash
-npm run build
-npx cap sync android
-cd android && ./gradlew assembleDebug    # needs JDK 21 (Android Studio's jbr works)
+npm run app:apk    # needs JDK 21 (Android Studio's jbr works)
 # APK: android/app/build/outputs/apk/debug/app-debug.apk
 ```
 
 The icon and splash come from `assets/` (the pixel "&" of the logo on the brand blue), generated with
 `npx capacitor-assets generate --android`.
+
+## Updating installed apps
+
+New or edited reviews reach the app on their own. Screen and code changes do too: the app downloads a signed
+bundle in the background and switches to it the next time it opens, or on return after 10 minutes away, never
+with the admin screen open. A new APK is only needed for native changes (plugin, permission, icon).
+
+```bash
+npm run app:web    # builds, signs, writes dist/web-<version>.zip and public/app-update.json
+```
+
+The script then prints the two publishing steps: upload the zip to a GitHub Release, and push `app-update.json`.
+Pushing site code alone does not change the app.
+
+- The app only opens bundles signed with the private key in `~/.byte-bite/update-key.pem`, which stays out of the
+  repository. Someone who takes over the site or the repo cannot push code to phones. **Back the key up**: without
+  it, a new APK is the only way to update.
+- If a new version fails to start within 30 seconds, the app goes back to the previous one and does not retry it.
+- When the web code starts to need something native, raise `MIN_NATIVE_BUILD` in `scripts/buildApp.mjs` so that
+  older APKs skip that update.
+- The version number in `app-update.json` is not signed: whoever controls the site could offer an old signed bundle
+  again, but not one of their own.
+- Uses [`@capgo/capacitor-updater`](https://github.com/Cap-go/capacitor-updater) without the Capgo service;
+  statistics are turned off.
 
 ## Posting reviews from the app
 

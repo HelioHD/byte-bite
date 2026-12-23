@@ -7,7 +7,9 @@
     "build": "react-scripts build",
     "postbuild": "node -e \"require('fs').copyFileSync('src/data/reviews.json','build/reviews.json')\"",
     "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "eject": "react-scripts eject",
+    "app:apk": "node scripts/buildApp.mjs apk",
+    "app:web": "node scripts/buildApp.mjs web"
   },
   "dependencies": {
     "@capacitor/android": "^7.6.11",
@@ -16,6 +18,7 @@
     "@capacitor/core": "^7.6.11",
     "@capacitor/geolocation": "^7.1.8",
     "@capgo/capacitor-native-biometric": "^7.6.0",
+    "@capgo/capacitor-updater": "^7.54.14",
     "@maplibre/maplibre-gl-leaflet": "^0.1.4",
     "leaflet": "^1.9.4",
     "leaflet.markercluster": "^1.5.3",
@@ -40,6 +43,7 @@
   },
   "devDependencies": {
     "@capacitor/assets": "^3.0.5",
-    "@capacitor/cli": "^7.6.11"
+    "@capacitor/cli": "^7.6.11",
+    "fflate": "^0.8.4"
   }
 }
