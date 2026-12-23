@@ -1,31 +1,59 @@
-@import url("https://fonts.googleapis.com/css2?family=Archivo+Black&family=Bungee&family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;600;700&display=swap");
-
-:root {
-  --bg: #1200ff;
-  --surface: #ffffff;
-  --surface-raised: #ffffff;
-  --text: #000000;
-  --text-on-dark: #ffffff;
-  --muted: #2a2a30;
-  --muted-on-dark: #f0f0f5;
-  --primary: #1200ff;
-  --primary-soft: #e8e8ff;
-  --border: #000000;
-  --panel-border: #000000;
-  --accent: #1200ff;
-  --white: #ffffff;
-  --stroke: 4px;
-  --comic-shadow: 6px 6px 0 #000000;
+@font-face {
+  font-family: "Bagel Fat One";
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/BagelFatOne.woff2") format("woff2");
 }
 
-body {
-  margin: 0;
-  font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
-  min-width: 320px;
-  color: var(--text-on-dark);
-  background-color: var(--bg);
+@font-face {
+  font-family: "Figtree";
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("./fonts/Figtree.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Jersey 15";
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/Jersey15.woff2") format("woff2");
+}
+
+:root {
+  --blue: #0420bf;
+  --blue-deep: #031ca6;
+  --cream: #f2e7dc;
+  --surface: #fbf7f2;
+  --muted: #4a5390;
+  --closed: #b3261e;
+  --on-closed: #ffffff;
+  --radius-score: 10px;
+  --radius-card: 24px;
+  --radius-panel: 36px;
+  --radius-pill: 999px;
+  --font-bite: "Bagel Fat One", "Arial Rounded MT Bold", sans-serif;
+  --font-byte: "Jersey 15", "Courier New", monospace;
+  --font-text: "Figtree", "Segoe UI", Roboto, sans-serif;
 }
 
 * {
   box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--cream);
+  color: var(--blue-deep);
+  font: 400 17px/1.55 var(--font-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+}
+
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
 }

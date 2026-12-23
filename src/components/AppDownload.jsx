@@ -1,3 +1,4 @@
+import { Footer } from "./Footer";
 import { Header } from "./Header";
 
 const APK_URL = "https://github.com/HelioHD/byte-bite/releases/latest/download/bytebite.apk";
@@ -22,11 +23,11 @@ const isAppleMobile =
 function AndroidSection() {
   return (
     <section className="app-download__platform">
-      <h3 className="app-download__subtitle">Android</h3>
-      <a className="app-download__button" href={APK_URL} download>
+      <h2 className="title">Android</h2>
+      <a className="btn" href={APK_URL} download>
         Baixar APK
       </a>
-      <p className="app-download__meta">Android 6 ou mais novo · cerca de 20 MB</p>
+      <p className="place-meta">Android 6 ou mais novo · cerca de 20 MB</p>
       <ol className="app-download__steps">
         {ANDROID_STEPS.map((step) => (
           <li key={step}>{step}</li>
@@ -46,8 +47,8 @@ function AndroidSection() {
 function IphoneSection() {
   return (
     <section className="app-download__platform">
-      <h3 className="app-download__subtitle">iPhone</h3>
-      <p className="app-download__meta">Sem App Store e sem download: o próprio site vira app.</p>
+      <h2 className="title">iPhone</h2>
+      <p className="place-meta">Sem App Store e sem download: o próprio site vira app.</p>
       <ol className="app-download__steps">
         {IPHONE_STEPS.map((step) => (
           <li key={step}>{step}</li>
@@ -63,29 +64,29 @@ export function AppDownload() {
     : [<AndroidSection key="android" />, <IphoneSection key="iphone" />];
 
   return (
-    <main className="app">
-      <Header />
+    <>
+      <Header
+        title="Byte & Bite no seu celular"
+        subtitle="Todas as reviews e o mapa num ícone na tela do celular, abrindo direto no Maps ou no Waze. É gratuito e as reviews se atualizam sozinhas sempre que eu posto um restaurante novo."
+      />
 
-      <nav className="view-tabs" aria-label="Navegação do site">
-        <a className="view-tab" href="/">
-          Avaliados
-        </a>
-        <a className="view-tab" href="/#quero-ir">
-          Quero ir
-        </a>
-        <a className="view-tab view-tab--active" href="/app" aria-current="page">
-          Baixar app
-        </a>
-      </nav>
+      <main className="page">
+        <nav className="view-tabs" aria-label="Navegação do site">
+          <a className="view-tab" href="/">
+            Avaliados
+          </a>
+          <a className="view-tab" href="/#quero-ir">
+            Quero ir
+          </a>
+          <a className="view-tab" href="/app" aria-current="page">
+            Baixar app
+          </a>
+        </nav>
 
-      <section className="app__panel app-download">
-        <h2 className="section-title">Byte & Bite no seu celular</h2>
-        <p className="app-download__lead">
-          Todas as reviews e o mapa num ícone na tela do celular, abrindo direto no Maps ou no Waze. É gratuito e as
-          reviews se atualizam sozinhas sempre que eu posto um restaurante novo.
-        </p>
-        {sections}
-      </section>
-    </main>
+        <div className="app-download">{sections}</div>
+      </main>
+
+      <Footer />
+    </>
   );
 }

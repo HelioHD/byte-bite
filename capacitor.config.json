@@ -3,7 +3,7 @@
   "appName": "Byte & Bite",
   "webDir": "build",
   "android": {
-    "backgroundColor": "#1200ff",
+    "backgroundColor": "#0420bf",
     "adjustMarginsForEdgeToEdge": "force"
   },
   "loggingBehavior": "none",

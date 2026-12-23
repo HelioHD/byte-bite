@@ -6,7 +6,6 @@ import "leaflet/dist/leaflet.css";
 import "./index.css";
 import App from "./App";
 import { AppDownload } from "./components/AppDownload";
-import { applyThemeToDocument } from "./theme/theme";
 
 if (Capacitor.isNativePlatform()) {
   NativeApp.addListener("backButton", ({ canGoBack }) => {
@@ -23,7 +22,6 @@ if (!Capacitor.isNativePlatform() && "serviceWorker" in navigator && process.env
 }
 
 const isDownloadPage = !Capacitor.isNativePlatform() && window.location.pathname.replace(/\/+$/, "") === "/app";
-if (isDownloadPage) applyThemeToDocument();
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>{isDownloadPage ? <AppDownload /> : <App />}</React.StrictMode>

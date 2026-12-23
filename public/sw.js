@@ -1,4 +1,4 @@
-const CACHE_NAME = "byteBite-v1";
+const CACHE_NAME = "byteBite-v2";
 const SHELL_URL = "/";
 const CACHE_FIRST_PREFIXES = ["/static/", "/images/", "/icons/"];
 

@@ -1,19 +1,21 @@
 import { Capacitor } from "@capacitor/core";
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import "./App.css";
 import { AdminPanel } from "./admin/AdminPanel";
 import { hasToken } from "./admin/tokenStore";
+import { CategoryFilter } from "./components/CategoryFilter";
+import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
 import { RestaurantMap } from "./components/RestaurantMap";
 import { RestaurantList } from "./components/RestaurantList";
+import { ReviewPanel } from "./components/ReviewPanel";
 import { SearchBox } from "./components/SearchBox";
 import { Wishlist } from "./components/Wishlist";
 import { searchReviews } from "./data/searchReviews";
 import { useReviews } from "./data/useReviews";
-import { applyThemeToDocument } from "./theme/theme";
 import { startLiveUpdate } from "./updater/startLiveUpdate";
 
-const LIST_SCROLL_BREAKPOINT = "(max-width: 960px)";
+const STACKED_LAYOUT = "(max-width: 960px)";
 const isNative = Capacitor.isNativePlatform();
 const isInstalledWebApp =
   window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
@@ -21,14 +23,11 @@ const SECRET_TAPS = 7;
 const SECRET_WINDOW_MS = 3000;
 
 function App() {
-  useLayoutEffect(() => {
-    applyThemeToDocument();
-  }, []);
   useEffect(() => {
     if (isNative) startLiveUpdate().catch(() => {});
   }, []);
   const { reviews, replaceReviews } = useReviews();
-  const listPanelRef = useRef(null);
+  const reviewRef = useRef(null);
   const [view, setView] = useState(() => (window.location.hash === "#quero-ir" ? "wishlist" : "visited"));
   const [selectedCategory, setSelectedCategory] = useState("Todos");
   const [wishlistCategory, setWishlistCategory] = useState("Todos");
@@ -77,18 +76,10 @@ function App() {
     [replaceReviews]
   );
 
-  const handleSelectRestaurant = useCallback((id, options) => {
+  const openReview = useCallback((id) => {
     setSelectedRestaurantId(id);
-    if (!options?.scrollToList || typeof window === "undefined") {
-      return;
-    }
-    const stackedLayout = window.matchMedia(LIST_SCROLL_BREAKPOINT).matches;
-    if (!stackedLayout) {
-      return;
-    }
-    requestAnimationFrame(() => {
-      listPanelRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
+    const block = window.matchMedia(STACKED_LAYOUT).matches ? "start" : "nearest";
+    requestAnimationFrame(() => reviewRef.current?.scrollIntoView({ behavior: "smooth", block }));
   }, []);
 
   const categories = useMemo(
@@ -130,70 +121,73 @@ function App() {
   );
 
   return (
-    <main className="app">
-      <Header onPostReview={canPost ? () => openAdmin() : undefined} onLogoTap={handleLogoTap} />
+    <>
+      <Header
+        title="Meus restaurantes avaliados"
+        subtitle="Minhas notas de cada restaurante, bar e café que já visitei em Brasília."
+        searching={query !== ""}
+        showDownload={!isNative && !isInstalledWebApp}
+        onPostReview={canPost ? () => openAdmin() : undefined}
+        onLogoTap={handleLogoTap}
+      >
+        <SearchBox value={query} onChange={setQuery} />
+      </Header>
 
-      <div className="view-tabs" role="tablist" aria-label="Trocar visualização">
-        <button
-          type="button"
-          role="tab"
-          aria-selected={view === "visited"}
-          className={`view-tab ${view === "visited" ? "view-tab--active" : ""}`}
-          onClick={() => setView("visited")}
-        >
-          Avaliados ({matchingVisited.length})
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={view === "wishlist"}
-          className={`view-tab ${view === "wishlist" ? "view-tab--active" : ""}`}
-          onClick={() => setView("wishlist")}
-        >
-          Quero ir ({matchingWishlist.length})
-        </button>
-        {isNative || isInstalledWebApp ? null : (
-          <a className="view-tab" href="/app">
-            Baixar app
-          </a>
-        )}
-      </div>
+      <main className="page">
+        <div className="view-tabs" role="tablist" aria-label="Trocar visualização">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={view === "visited"}
+            className="view-tab"
+            onClick={() => setView("visited")}
+          >
+            Avaliados <span className="view-tab__count">{matchingVisited.length}</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={view === "wishlist"}
+            className="view-tab"
+            onClick={() => setView("wishlist")}
+          >
+            Quero ir <span className="view-tab__count">{matchingWishlist.length}</span>
+          </button>
+        </div>
 
-      <SearchBox value={query} onChange={setQuery} />
-
-      {view === "visited" ? (
-        <section className="app__content">
-          <div className="app__panel app__panel--map">
-            <h2 className="section-title">Mapa dos restaurantes avaliados</h2>
-            <RestaurantMap
-              restaurants={filteredRestaurants}
-              selectedRestaurantId={safeSelectedRestaurantId}
-              onSelectRestaurant={handleSelectRestaurant}
-            />
-          </div>
-
-          <div ref={listPanelRef} className="app__panel app__panel--list">
-            <RestaurantList
-              categories={categories}
-              selectedCategory={selectedCategory}
-              onSelectCategory={setSelectedCategory}
-              restaurants={filteredRestaurants}
-              selectedRestaurant={selectedRestaurant}
-              onSelectRestaurant={handleSelectRestaurant}
-              onEditReview={canPost ? openAdmin : undefined}
-            />
-          </div>
-        </section>
-      ) : (
-        <section className="app__panel app__panel--wishlist">
+        {view === "visited" ? (
+          <>
+            <CategoryFilter categories={categories} selected={selectedCategory} onSelect={setSelectedCategory} />
+            <div className="explore">
+              <RestaurantMap
+                restaurants={filteredRestaurants}
+                selectedRestaurantId={safeSelectedRestaurantId}
+                onSelectRestaurant={setSelectedRestaurantId}
+                onOpenReview={openReview}
+              />
+              <RestaurantList
+                restaurants={filteredRestaurants}
+                selectedRestaurant={selectedRestaurant}
+                onSelectRestaurant={openReview}
+              />
+            </div>
+            {selectedRestaurant ? (
+              <div ref={reviewRef} className="review-anchor">
+                <ReviewPanel restaurant={selectedRestaurant} onEditReview={canPost ? openAdmin : undefined} />
+              </div>
+            ) : null}
+          </>
+        ) : (
           <Wishlist
             restaurants={filteredWishlist}
             categories={wishlistCategories}
             selectedCategory={wishlistCategory}
             onSelectCategory={setWishlistCategory}
           />
-        </section>
-      )}
+        )}
+      </main>
+
+      <Footer />
 
       {adminOpen ? (
         <AdminPanel
@@ -203,7 +197,7 @@ function App() {
           onPublished={handlePublished}
         />
       ) : null}
-    </main>
+    </>
   );
 }
 

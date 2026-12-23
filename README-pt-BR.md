@@ -21,6 +21,16 @@ npm start          # servidor de desenvolvimento
 npm run build      # build de produção em build/
 ```
 
+## Visual
+
+O visual segue o design system do Byte & Bite: três cores (`#0420BF`, `#031CA6`, `#F2E7DC`) em campos chapados, sem
+sombra. As cores, fontes e raios são variáveis em `src/index.css`; os componentes usam só elas, em `src/App.css`.
+
+- **Bite** é o que dá fome: títulos em Bagel Fat One, fotos, formas redondas.
+- **Byte** é o que é dado: notas e contagens em Jersey 15, faixa xadrez, a mordida em degraus de pixel nos cards. A
+  Jersey 15 foi escolhida porque o 5 não se confunde com 8.
+- As fontes (licença OFL, do Google Fonts) ficam em `src/fonts`, então o app mostra as letras certas mesmo offline.
+
 ## App Android
 
 O app é o mesmo build do React empacotado pelo [Capacitor 7](https://capacitorjs.com/). Os reviews e as fotos

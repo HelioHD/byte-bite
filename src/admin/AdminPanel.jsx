@@ -2,6 +2,7 @@ import { Camera, CameraResultType, CameraSource } from "@capacitor/camera";
 import { Geolocation } from "@capacitor/geolocation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ClosedTag } from "../components/ClosedTag";
+import { formatRating } from "../components/Rating";
 import { SearchBox } from "../components/SearchBox";
 import { searchReviews } from "../data/searchReviews";
 import { checkToken, publishDraft } from "./githubPublisher";
@@ -84,7 +85,7 @@ function TokenSetup({ onSaved }) {
 
   return (
     <form className="admin__card" onSubmit={handleSave}>
-      <h3 className="admin__title">Conectar ao GitHub</h3>
+      <h3 className="title">Conectar ao GitHub</h3>
       <ol className="admin__steps">
         <li>
           Cria um token <strong>fine-grained</strong> em{" "}
@@ -113,7 +114,7 @@ function TokenSetup({ onSaved }) {
       </label>
       {error ? <p className="admin__error">{error}</p> : null}
       <div className="admin__actions">
-        <button type="submit" className="admin__btn" disabled={busy || !token.trim()}>
+        <button type="submit" className="btn" disabled={busy || !token.trim()}>
           {busy ? "Conferindo..." : "Salvar token"}
         </button>
       </div>
@@ -226,7 +227,7 @@ function ReviewForm({ reviews, editing, onPublished, onManageToken }) {
 
   return (
     <form className="admin__card" onSubmit={publish} noValidate>
-      <h3 className="admin__title">{editing ? "Editar review" : "Postar review"}</h3>
+      <h3 className="title">{editing ? "Editar review" : "Postar review"}</h3>
 
       {editing ? (
         <label className="admin__check">
@@ -291,11 +292,11 @@ function ReviewForm({ reviews, editing, onPublished, onManageToken }) {
             <button
               key={value}
               type="button"
-              className={`category-chip ${Number(draft.rating) === value ? "category-chip--active" : ""}`}
+              className="category-chip"
               aria-pressed={Number(draft.rating) === value}
               onClick={() => setField("rating", value)}
             >
-              {value}
+              {formatRating(value)}
             </button>
           ))}
         </div>
@@ -318,7 +319,7 @@ function ReviewForm({ reviews, editing, onPublished, onManageToken }) {
         {shownPhoto ? (
           <img className="admin__photo" src={shownPhoto} alt={draft.photo ? "Foto escolhida" : "Foto atual"} />
         ) : null}
-        <button type="button" className="admin__btn admin__btn--outline" onClick={takePhoto}>
+        <button type="button" className="btn btn--line" onClick={takePhoto}>
           {shownPhoto ? "Trocar foto" : "Tirar ou escolher foto"}
         </button>
         {fieldError("photo")}
@@ -331,7 +332,7 @@ function ReviewForm({ reviews, editing, onPublished, onManageToken }) {
             {Number(draft.coordinates.lat).toFixed(6)}, {Number(draft.coordinates.lng).toFixed(6)}
           </p>
         ) : null}
-        <button type="button" className="admin__btn admin__btn--outline" onClick={locate} disabled={status.busy}>
+        <button type="button" className="btn btn--line" onClick={locate} disabled={status.busy}>
           {draft.coordinates ? "Usar meu GPS de novo" : "Usar minha localização"}
         </button>
         {fieldError("coordinates")}
@@ -341,10 +342,10 @@ function ReviewForm({ reviews, editing, onPublished, onManageToken }) {
       {status.error ? <p className="admin__error">{status.error}</p> : null}
 
       <div className="admin__actions">
-        <button type="button" className="admin__btn admin__btn--outline" onClick={discard} disabled={status.busy}>
+        <button type="button" className="btn btn--line" onClick={discard} disabled={status.busy}>
           {editing ? "Desfazer" : "Limpar"}
         </button>
-        <button type="submit" className="admin__btn" disabled={status.busy || unchanged}>
+        <button type="submit" className="btn" disabled={status.busy || unchanged}>
           {editing ? "Salvar edição" : "Publicar"}
         </button>
       </div>
@@ -366,7 +367,7 @@ function ModeSwitch({ mode, onChange }) {
         <button
           key={value}
           type="button"
-          className={`category-chip ${mode === value ? "category-chip--active" : ""}`}
+          className="category-chip"
           aria-pressed={mode === value}
           onClick={() => onChange(value)}
         >
@@ -390,18 +391,18 @@ function EditPicker({ reviews, onPick }) {
 
   return (
     <div className="admin__card">
-      <h3 className="admin__title">Qual review?</h3>
+      <h3 className="title">Qual review?</h3>
       <SearchBox value={query} onChange={setQuery} />
       {matches.length === 0 ? <p>Nenhum review encontrado.</p> : null}
       <ul className="admin__picker">
         {matches.map((item) => (
           <li key={item.id}>
-            <button type="button" className="admin__pick" onClick={() => onPick(item.id)}>
+            <button type="button" className="place-row" onClick={() => onPick(item.id)}>
               <span>
                 {item.name} {item.closed ? <ClosedTag /> : null}
               </span>
               <small>
-                {item.neighborhood} · {item.rating}/5
+                {item.neighborhood} · {formatRating(item.rating)}
               </small>
             </button>
           </li>
@@ -425,17 +426,17 @@ function TokenManager({ onChange, onBack }) {
 
   return (
     <div className="admin__card">
-      <h3 className="admin__title">Token do GitHub</h3>
+      <h3 className="title">Token do GitHub</h3>
       <p>
         Apagar tira o token do celular. Pra cortar o acesso de vez, revoga ele também em github.com → Settings →
         Developer settings → Personal access tokens.
       </p>
       {error ? <p className="admin__error">{error}</p> : null}
       <div className="admin__actions">
-        <button type="button" className="admin__btn admin__btn--outline" onClick={onBack}>
+        <button type="button" className="btn btn--line" onClick={onBack}>
           Voltar
         </button>
-        <button type="button" className="admin__btn admin__btn--danger" onClick={handleForget}>
+        <button type="button" className="btn btn--danger" onClick={handleForget}>
           Apagar token
         </button>
       </div>
@@ -446,7 +447,7 @@ function TokenManager({ onChange, onBack }) {
 function Published({ result, edited, onAnother, onClose }) {
   return (
     <div className="admin__card">
-      <h3 className="admin__title">{edited ? "Review atualizado!" : "Publicado!"}</h3>
+      <h3 className="title">{edited ? "Review atualizado!" : "Publicado!"}</h3>
       <p>
         <strong>{result.entry.name}</strong> já está no app. O site leva uns 2 minutos pra atualizar.
       </p>
@@ -456,10 +457,10 @@ function Published({ result, edited, onAnother, onClose }) {
         </a>
       </p>
       <div className="admin__actions">
-        <button type="button" className="admin__btn admin__btn--outline" onClick={onAnother}>
+        <button type="button" className="btn btn--line" onClick={onAnother}>
           {edited ? "Editar outro" : "Postar outro"}
         </button>
-        <button type="button" className="admin__btn" onClick={onClose}>
+        <button type="button" className="btn" onClick={onClose}>
           Ver no app
         </button>
       </div>
@@ -515,7 +516,7 @@ export function AdminPanel({ reviews, initialEditId, onClose, onPublished }) {
         </button>
       </div>
       <div className="admin__body">
-        {screen === "loading" ? <p className="admin__note admin__note--dark">Carregando...</p> : null}
+        {screen === "loading" ? <p className="admin__note">Carregando...</p> : null}
         {screen === "setup" ? (
           <TokenSetup onSaved={() => setScreen("form")} />
         ) : null}

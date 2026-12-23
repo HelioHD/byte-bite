@@ -21,6 +21,16 @@ npm start          # dev server
 npm run build      # production build in build/
 ```
 
+## Look
+
+The look follows the Byte & Bite design system: three colours (`#0420BF`, `#031CA6`, `#F2E7DC`) in flat fields, no
+shadows. Colours, fonts and radii are variables in `src/index.css`; components in `src/App.css` use only those.
+
+- **Bite** is what makes you hungry: headings in Bagel Fat One, photos, round shapes.
+- **Byte** is data: ratings and counts in Jersey 15, the checker strip, the pixel-stepped bite taken out of cards.
+  Jersey 15 was picked because its 5 cannot be mistaken for an 8.
+- The fonts (OFL licence, from Google Fonts) live in `src/fonts`, so the app shows the right letters offline too.
+
 ## Android app
 
 The app is the same React build wrapped by [Capacitor 7](https://capacitorjs.com/). Reviews and photos ship

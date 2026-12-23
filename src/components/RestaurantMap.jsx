@@ -7,10 +7,9 @@ import { useEffect } from "react";
 import { MapContainer, Marker, Popup, useMap } from "react-leaflet";
 import MarkerClusterGroup from "react-leaflet-cluster";
 import { ClosedTag } from "./ClosedTag";
-import { StarRating } from "./RestaurantList";
+import { PlacePhoto } from "./PlacePhoto";
+import { RatingMeter, Score } from "./Rating";
 
-// Standard light basemap (OpenFreeMap's "Positron" style), used as-is with no
-// color overrides — plain white/light-gray map with black text and roads.
 const STYLE_URL = "https://tiles.openfreemap.org/styles/positron";
 const STYLE_ATTRIBUTION =
   '&copy; <a href="https://openfreemap.org">OpenFreeMap</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
@@ -68,7 +67,7 @@ function buildMarkerIcon(restaurant, isSelected) {
   });
 }
 
-export function RestaurantMap({ restaurants, selectedRestaurantId, onSelectRestaurant }) {
+export function RestaurantMap({ restaurants, selectedRestaurantId, onSelectRestaurant, onOpenReview }) {
   const center = [-15.793889, -47.882778];
 
   return (
@@ -100,40 +99,19 @@ export function RestaurantMap({ restaurants, selectedRestaurantId, onSelectResta
             >
               <Popup>
                 <div className="map-popup">
-                  <div className="map-popup__thumb">
-                    <img
-                      className="map-popup__image"
-                      src={restaurant.imageUrl}
-                      alt={`Foto do ${restaurant.name}`}
-                      loading="lazy"
-                      onError={(event) => {
-                        event.currentTarget.onerror = null;
-                        event.currentTarget.src = "/images/placeholder-restaurant.svg";
-                      }}
-                    />
+                  <PlacePhoto src={restaurant.imageUrl} alt={`Foto do ${restaurant.name}`} className="map-popup__photo" />
+                  <div className="map-popup__head">
+                    <div>
+                      <p className="place-name">{restaurant.name}</p>
+                      <p className="place-meta">{restaurant.neighborhood}</p>
+                    </div>
+                    <Score rating={restaurant.rating} />
                   </div>
-                  <p className="map-popup__name">{restaurant.name}</p>
+                  <RatingMeter rating={restaurant.rating} />
                   {restaurant.closed ? <ClosedTag /> : null}
-                  <div className="map-popup__row">
-                    <span className="map-popup__label">Local</span>
-                    <span className="map-popup__value">{restaurant.neighborhood}</span>
-                  </div>
-                  <div className="map-popup__row map-popup__row--rating">
-                    <span className="map-popup__label">Nota</span>
-                    <span className="map-popup__stars">
-                      <StarRating rating={restaurant.rating} />
-                      <span className="map-popup__score">{restaurant.rating}/5</span>
-                    </span>
-                  </div>
-                  <div className="map-popup__actions">
-                    <button
-                      type="button"
-                      className="map-popup__button"
-                      onClick={() => onSelectRestaurant(restaurant.id, { scrollToList: true })}
-                    >
-                      Ver detalhes
-                    </button>
-                  </div>
+                  <button type="button" className="btn btn--small" onClick={() => onOpenReview(restaurant.id)}>
+                    Ver review
+                  </button>
                 </div>
               </Popup>
             </Marker>
