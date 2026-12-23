@@ -6,7 +6,9 @@ import { hasToken } from "./admin/tokenStore";
 import { Header } from "./components/Header";
 import { RestaurantMap } from "./components/RestaurantMap";
 import { RestaurantList } from "./components/RestaurantList";
+import { SearchBox } from "./components/SearchBox";
 import { Wishlist } from "./components/Wishlist";
+import { searchReviews } from "./data/searchReviews";
 import { useReviews } from "./data/useReviews";
 import { applyThemeToDocument } from "./theme/theme";
 
@@ -27,7 +29,9 @@ function App() {
   const [selectedCategory, setSelectedCategory] = useState("Todos");
   const [wishlistCategory, setWishlistCategory] = useState("Todos");
   const [selectedRestaurantId, setSelectedRestaurantId] = useState(null);
+  const [query, setQuery] = useState("");
   const [adminOpen, setAdminOpen] = useState(false);
+  const [editingId, setEditingId] = useState(null);
   const [canPost, setCanPost] = useState(false);
   const logoTapsRef = useRef([]);
 
@@ -37,6 +41,11 @@ function App() {
     if (isNative && !adminOpen) hasToken().then(setCanPost);
   }, [adminOpen]);
 
+  const openAdmin = useCallback((reviewId = null) => {
+    setEditingId(reviewId);
+    setAdminOpen(true);
+  }, []);
+
   const handleLogoTap = useCallback(() => {
     if (!isNative) return;
     const now = Date.now();
@@ -44,9 +53,9 @@ function App() {
     logoTapsRef.current = recent;
     if (recent.length >= SECRET_TAPS) {
       logoTapsRef.current = [];
-      setAdminOpen(true);
+      openAdmin();
     }
-  }, []);
+  }, [openAdmin]);
 
   const visitedRestaurants = useMemo(() => reviews.filter((review) => review.status === "visited"), [reviews]);
   const wishlistRestaurants = useMemo(() => reviews.filter((review) => review.status === "wishlist"), [reviews]);
@@ -58,6 +67,7 @@ function App() {
       replaceReviews(result.reviews, { entryId: result.entry.id, photoDataUrl });
       setView("visited");
       setSelectedCategory("Todos");
+      setQuery("");
       setSelectedRestaurantId(result.entry.id);
     },
     [replaceReviews]
@@ -87,20 +97,23 @@ function App() {
     [wishlistRestaurants]
   );
 
+  const matchingVisited = useMemo(() => searchReviews(visitedRestaurants, query), [visitedRestaurants, query]);
+  const matchingWishlist = useMemo(() => searchReviews(wishlistRestaurants, query), [wishlistRestaurants, query]);
+
   const filteredWishlist = useMemo(() => {
     if (wishlistCategory === "Todos") {
-      return wishlistRestaurants;
+      return matchingWishlist;
     }
-    return wishlistRestaurants.filter((restaurant) => restaurant.category === wishlistCategory);
-  }, [wishlistCategory, wishlistRestaurants]);
+    return matchingWishlist.filter((restaurant) => restaurant.category === wishlistCategory);
+  }, [wishlistCategory, matchingWishlist]);
 
   const filteredRestaurants = useMemo(() => {
     if (selectedCategory === "Todos") {
-      return visitedRestaurants;
+      return matchingVisited;
     }
 
-    return visitedRestaurants.filter((restaurant) => restaurant.category === selectedCategory);
-  }, [selectedCategory, visitedRestaurants]);
+    return matchingVisited.filter((restaurant) => restaurant.category === selectedCategory);
+  }, [selectedCategory, matchingVisited]);
 
   const safeSelectedRestaurantId = useMemo(() => {
     const exists = filteredRestaurants.some((restaurant) => restaurant.id === selectedRestaurantId);
@@ -114,7 +127,7 @@ function App() {
 
   return (
     <main className="app">
-      <Header onPostReview={canPost ? () => setAdminOpen(true) : undefined} onLogoTap={handleLogoTap} />
+      <Header onPostReview={canPost ? () => openAdmin() : undefined} onLogoTap={handleLogoTap} />
 
       <div className="view-tabs" role="tablist" aria-label="Trocar visualização">
         <button
@@ -124,7 +137,7 @@ function App() {
           className={`view-tab ${view === "visited" ? "view-tab--active" : ""}`}
           onClick={() => setView("visited")}
         >
-          Avaliados ({visitedRestaurants.length})
+          Avaliados ({matchingVisited.length})
         </button>
         <button
           type="button"
@@ -133,7 +146,7 @@ function App() {
           className={`view-tab ${view === "wishlist" ? "view-tab--active" : ""}`}
           onClick={() => setView("wishlist")}
         >
-          Quero ir ({wishlistRestaurants.length})
+          Quero ir ({matchingWishlist.length})
         </button>
         {isNative || isInstalledWebApp ? null : (
           <a className="view-tab" href="/app">
@@ -141,6 +154,8 @@ function App() {
           </a>
         )}
       </div>
+
+      <SearchBox value={query} onChange={setQuery} />
 
       {view === "visited" ? (
         <section className="app__content">
@@ -161,6 +176,7 @@ function App() {
               restaurants={filteredRestaurants}
               selectedRestaurant={selectedRestaurant}
               onSelectRestaurant={handleSelectRestaurant}
+              onEditReview={canPost ? openAdmin : undefined}
             />
           </div>
         </section>
@@ -175,7 +191,14 @@ function App() {
         </section>
       )}
 
-      {adminOpen ? <AdminPanel reviews={reviews} onClose={closeAdmin} onPublished={handlePublished} /> : null}
+      {adminOpen ? (
+        <AdminPanel
+          reviews={reviews}
+          initialEditId={editingId}
+          onClose={closeAdmin}
+          onPublished={handlePublished}
+        />
+      ) : null}
     </main>
   );
 }

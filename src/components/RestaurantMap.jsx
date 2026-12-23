@@ -6,6 +6,7 @@ import "@maplibre/maplibre-gl-leaflet";
 import { useEffect } from "react";
 import { MapContainer, Marker, Popup, useMap } from "react-leaflet";
 import MarkerClusterGroup from "react-leaflet-cluster";
+import { ClosedTag } from "./ClosedTag";
 import { StarRating } from "./RestaurantList";
 
 // Standard light basemap (OpenFreeMap's "Positron" style), used as-is with no
@@ -46,10 +47,18 @@ function buildMarkerIcon(restaurant, isSelected) {
   const safeName = restaurant.name.replace(/"/g, "&quot;");
   const logo = restaurant.mapLogoUrl || restaurant.imageUrl;
 
+  const classNames = [
+    "restaurant-logo-marker",
+    isSelected && "restaurant-logo-marker--selected",
+    restaurant.closed && "restaurant-logo-marker--closed",
+  ]
+    .filter(Boolean)
+    .join(" ");
+
   return L.divIcon({
     className: "restaurant-logo-marker__container",
     html: `
-      <div class="restaurant-logo-marker ${isSelected ? "restaurant-logo-marker--selected" : ""}">
+      <div class="${classNames}">
         <img src="${logo}" alt="Logo ${safeName}" onerror="this.onerror=null;this.src='/images/placeholder-restaurant.svg';" />
       </div>
     `,
@@ -104,6 +113,7 @@ export function RestaurantMap({ restaurants, selectedRestaurantId, onSelectResta
                     />
                   </div>
                   <p className="map-popup__name">{restaurant.name}</p>
+                  {restaurant.closed ? <ClosedTag /> : null}
                   <div className="map-popup__row">
                     <span className="map-popup__label">Local</span>
                     <span className="map-popup__value">{restaurant.neighborhood}</span>

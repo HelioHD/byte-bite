@@ -91,7 +91,7 @@ async function commitOnce(request, draft, now) {
     },
   });
 
-  const verb = draft.sourceId ? "avalia" : "adiciona review de";
+  const verb = draft.isEdit ? "edita review de" : draft.sourceId ? "avalia" : "adiciona review de";
   const commit = await request("/git/commits", {
     method: "POST",
     body: {

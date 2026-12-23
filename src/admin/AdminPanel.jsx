@@ -1,11 +1,15 @@
 import { Camera, CameraResultType, CameraSource } from "@capacitor/camera";
 import { Geolocation } from "@capacitor/geolocation";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { ClosedTag } from "../components/ClosedTag";
+import { SearchBox } from "../components/SearchBox";
+import { searchReviews } from "../data/searchReviews";
 import { checkToken, publishDraft } from "./githubPublisher";
-import { draftFromWishlist, emptyDraft, RATING_OPTIONS, validateDraft } from "./reviewDraft";
+import { draftFromReview, draftFromWishlist, emptyDraft, ratingOptionsFor, validateDraft } from "./reviewDraft";
 import { forgetToken, hasToken, readToken, saveToken } from "./tokenStore";
 
 const DRAFT_KEY = "byteBite.draft";
+const EDIT_DRAFT_KEY = "byteBite.editDraft";
 const PHOTO_MAX_SIDE = 1280;
 const TOKEN_URL = "https://github.com/settings/personal-access-tokens/new";
 
@@ -17,12 +21,26 @@ function loadDraft() {
   }
 }
 
-function storeDraft(draft) {
+function loadEditDraft(place) {
   try {
-    localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+    const saved = JSON.parse(localStorage.getItem(EDIT_DRAFT_KEY));
+    if (saved?.sourceId === place.id) return { ...draftFromReview(place), ...saved };
   } catch {
-    localStorage.setItem(DRAFT_KEY, JSON.stringify({ ...draft, photo: null }));
+    // An unreadable draft just means starting from the published review.
   }
+  return draftFromReview(place);
+}
+
+function storeDraft(key, draft) {
+  try {
+    localStorage.setItem(key, JSON.stringify(draft));
+  } catch {
+    localStorage.setItem(key, JSON.stringify({ ...draft, photo: null }));
+  }
+}
+
+function isUnchanged(draft, place) {
+  return JSON.stringify(draft) === JSON.stringify(draftFromReview(place));
 }
 
 // Re-encoding through a canvas shrinks the photo and drops its EXIF, GPS included.
@@ -103,12 +121,19 @@ function TokenSetup({ onSaved }) {
   );
 }
 
-function ReviewForm({ reviews, onPublished, onManageToken }) {
-  const [draft, setDraft] = useState(loadDraft);
+function ReviewForm({ reviews, editing, onPublished, onManageToken }) {
+  const draftKey = editing ? EDIT_DRAFT_KEY : DRAFT_KEY;
+  const [draft, setDraft] = useState(() => (editing ? loadEditDraft(editing) : loadDraft()));
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState({ busy: false, message: "", error: "" });
 
-  useEffect(() => storeDraft(draft), [draft]);
+  const unchanged = Boolean(editing) && isUnchanged(draft, editing);
+
+  // An untouched edit is not kept, so reopening it always starts from what is published.
+  useEffect(() => {
+    if (unchanged) localStorage.removeItem(draftKey);
+    else storeDraft(draftKey, draft);
+  }, [draft, draftKey, unchanged]);
 
   const wishlist = useMemo(() => reviews.filter((item) => item.status === "wishlist"), [reviews]);
   const categories = useMemo(() => [...new Set(reviews.map((item) => item.category))].sort(), [reviews]);
@@ -116,7 +141,8 @@ function ReviewForm({ reviews, onPublished, onManageToken }) {
     () => [...new Set(reviews.map((item) => item.neighborhood))].sort(),
     [reviews]
   );
-  const source = draft.sourceId ? wishlist.find((item) => item.id === draft.sourceId) : null;
+  const source = editing || (draft.sourceId ? wishlist.find((item) => item.id === draft.sourceId) : null);
+  const shownPhoto = draft.photo?.dataUrl || editing?.imageUrl;
 
   function setField(field, value) {
     setDraft((current) => ({ ...current, [field]: value }));
@@ -172,7 +198,7 @@ function ReviewForm({ reviews, onPublished, onManageToken }) {
 
   async function publish(event) {
     event.preventDefault();
-    const found = validateDraft(draft, { requirePhoto: !draft.sourceId });
+    const found = validateDraft(draft, { requirePhoto: !draft.sourceId, currentRating: editing?.rating });
     setErrors(found);
     if (Object.keys(found).length > 0) {
       setStatus({ busy: false, message: "", error: "Falta preencher algumas coisas aí em cima." });
@@ -183,7 +209,7 @@ function ReviewForm({ reviews, onPublished, onManageToken }) {
     try {
       const token = await readToken();
       const result = await publishDraft(token, draft);
-      localStorage.removeItem(DRAFT_KEY);
+      localStorage.removeItem(draftKey);
       onPublished(result, draft.photo?.dataUrl);
     } catch (failure) {
       setStatus({ busy: false, message: "", error: failure.message });
@@ -191,7 +217,7 @@ function ReviewForm({ reviews, onPublished, onManageToken }) {
   }
 
   function discard() {
-    setDraft(emptyDraft());
+    setDraft(editing ? draftFromReview(editing) : emptyDraft());
     setErrors({});
     setStatus({ busy: false, message: "", error: "" });
   }
@@ -200,27 +226,38 @@ function ReviewForm({ reviews, onPublished, onManageToken }) {
 
   return (
     <form className="admin__card" onSubmit={publish} noValidate>
-      <h3 className="admin__title">Postar review</h3>
+      <h3 className="admin__title">{editing ? "Editar review" : "Postar review"}</h3>
 
-      <label className="admin__field">
-        <span>Lugar</span>
-        <select value={draft.sourceId || ""} onChange={chooseSource}>
-          <option value="">Lugar novo</option>
-          {wishlist.length > 0 ? (
-            <optgroup label="Da lista Quero ir">
-              {wishlist.map((item) => (
-                <option key={item.id} value={item.id}>
-                  {item.name}
-                </option>
-              ))}
-            </optgroup>
-          ) : null}
-        </select>
-      </label>
+      {editing ? (
+        <label className="admin__check">
+          <input
+            type="checkbox"
+            checked={draft.closed}
+            onChange={(event) => setField("closed", event.target.checked)}
+          />
+          <span>Esse lugar fechou (mostra a tag FECHADO)</span>
+        </label>
+      ) : (
+        <label className="admin__field">
+          <span>Lugar</span>
+          <select value={draft.sourceId || ""} onChange={chooseSource}>
+            <option value="">Lugar novo</option>
+            {wishlist.length > 0 ? (
+              <optgroup label="Da lista Quero ir">
+                {wishlist.map((item) => (
+                  <option key={item.id} value={item.id}>
+                    {item.name}
+                  </option>
+                ))}
+              </optgroup>
+            ) : null}
+          </select>
+        </label>
+      )}
 
       <label className="admin__field">
         <span>Nome</span>
-        <input value={draft.name} onChange={update("name")} readOnly={Boolean(source)} />
+        <input value={draft.name} onChange={update("name")} readOnly={Boolean(source) && !editing} />
         {fieldError("name")}
       </label>
 
@@ -250,7 +287,7 @@ function ReviewForm({ reviews, onPublished, onManageToken }) {
       <fieldset className="admin__field admin__rating">
         <legend>Nota</legend>
         <div className="admin__rating-options">
-          {RATING_OPTIONS.map((value) => (
+          {ratingOptionsFor(editing?.rating).map((value) => (
             <button
               key={value}
               type="button"
@@ -278,9 +315,11 @@ function ReviewForm({ reviews, onPublished, onManageToken }) {
 
       <div className="admin__field">
         <span>Foto{source ? " (opcional, troca a atual)" : ""}</span>
-        {draft.photo ? <img className="admin__photo" src={draft.photo.dataUrl} alt="Foto escolhida" /> : null}
+        {shownPhoto ? (
+          <img className="admin__photo" src={shownPhoto} alt={draft.photo ? "Foto escolhida" : "Foto atual"} />
+        ) : null}
         <button type="button" className="admin__btn admin__btn--outline" onClick={takePhoto}>
-          {draft.photo ? "Trocar foto" : "Tirar ou escolher foto"}
+          {shownPhoto ? "Trocar foto" : "Tirar ou escolher foto"}
         </button>
         {fieldError("photo")}
       </div>
@@ -303,16 +342,72 @@ function ReviewForm({ reviews, onPublished, onManageToken }) {
 
       <div className="admin__actions">
         <button type="button" className="admin__btn admin__btn--outline" onClick={discard} disabled={status.busy}>
-          Limpar
+          {editing ? "Desfazer" : "Limpar"}
         </button>
-        <button type="submit" className="admin__btn" disabled={status.busy}>
-          Publicar
+        <button type="submit" className="admin__btn" disabled={status.busy || unchanged}>
+          {editing ? "Salvar edição" : "Publicar"}
         </button>
       </div>
       <button type="button" className="admin__link" onClick={onManageToken}>
         Trocar ou apagar o token do GitHub
       </button>
     </form>
+  );
+}
+
+function ModeSwitch({ mode, onChange }) {
+  const modes = [
+    ["new", "Postar novo"],
+    ["edit", "Editar review"],
+  ];
+  return (
+    <div className="admin__modes" role="group" aria-label="O que fazer">
+      {modes.map(([value, label]) => (
+        <button
+          key={value}
+          type="button"
+          className={`category-chip ${mode === value ? "category-chip--active" : ""}`}
+          aria-pressed={mode === value}
+          onClick={() => onChange(value)}
+        >
+          {label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function EditPicker({ reviews, onPick }) {
+  const [query, setQuery] = useState("");
+  const matches = useMemo(
+    () =>
+      searchReviews(
+        reviews.filter((item) => item.status === "visited"),
+        query
+      ).sort((a, b) => a.name.localeCompare(b.name, "pt-BR")),
+    [reviews, query]
+  );
+
+  return (
+    <div className="admin__card">
+      <h3 className="admin__title">Qual review?</h3>
+      <SearchBox value={query} onChange={setQuery} />
+      {matches.length === 0 ? <p>Nenhum review encontrado.</p> : null}
+      <ul className="admin__picker">
+        {matches.map((item) => (
+          <li key={item.id}>
+            <button type="button" className="admin__pick" onClick={() => onPick(item.id)}>
+              <span>
+                {item.name} {item.closed ? <ClosedTag /> : null}
+              </span>
+              <small>
+                {item.neighborhood} · {item.rating}/5
+              </small>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -348,10 +443,10 @@ function TokenManager({ onChange, onBack }) {
   );
 }
 
-function Published({ result, onAnother, onClose }) {
+function Published({ result, edited, onAnother, onClose }) {
   return (
     <div className="admin__card">
-      <h3 className="admin__title">Publicado!</h3>
+      <h3 className="admin__title">{edited ? "Review atualizado!" : "Publicado!"}</h3>
       <p>
         <strong>{result.entry.name}</strong> já está no app. O site leva uns 2 minutos pra atualizar.
       </p>
@@ -362,7 +457,7 @@ function Published({ result, onAnother, onClose }) {
       </p>
       <div className="admin__actions">
         <button type="button" className="admin__btn admin__btn--outline" onClick={onAnother}>
-          Postar outro
+          {edited ? "Editar outro" : "Postar outro"}
         </button>
         <button type="button" className="admin__btn" onClick={onClose}>
           Ver no app
@@ -372,9 +467,17 @@ function Published({ result, onAnother, onClose }) {
   );
 }
 
-export function AdminPanel({ reviews, onClose, onPublished }) {
+export function AdminPanel({ reviews, initialEditId, onClose, onPublished }) {
   const [screen, setScreen] = useState("loading");
   const [result, setResult] = useState(null);
+  const [mode, setMode] = useState(initialEditId ? "edit" : "new");
+  const [editId, setEditId] = useState(initialEditId);
+  const editing = mode === "edit" ? reviews.find((item) => item.id === editId) : null;
+
+  function changeMode(next) {
+    setMode(next);
+    setEditId(null);
+  }
 
   useEffect(() => {
     hasToken().then((saved) => setScreen(saved ? "form" : "setup"));
@@ -417,13 +520,34 @@ export function AdminPanel({ reviews, onClose, onPublished }) {
           <TokenSetup onSaved={() => setScreen("form")} />
         ) : null}
         {screen === "form" ? (
-          <ReviewForm reviews={reviews} onPublished={handlePublished} onManageToken={() => setScreen("token")} />
+          <>
+            <ModeSwitch mode={mode} onChange={changeMode} />
+            {mode === "edit" && !editing ? (
+              <EditPicker reviews={reviews} onPick={setEditId} />
+            ) : (
+              <ReviewForm
+                key={editing?.id || "new"}
+                reviews={reviews}
+                editing={editing}
+                onPublished={handlePublished}
+                onManageToken={() => setScreen("token")}
+              />
+            )}
+          </>
         ) : null}
         {screen === "token" ? (
           <TokenManager onChange={() => setScreen("setup")} onBack={() => setScreen("form")} />
         ) : null}
         {screen === "done" && result ? (
-          <Published result={result} onAnother={() => setScreen("form")} onClose={close} />
+          <Published
+            result={result}
+            edited={mode === "edit"}
+            onAnother={() => {
+              setEditId(null);
+              setScreen("form");
+            }}
+            onClose={close}
+          />
         ) : null}
       </div>
     </div>

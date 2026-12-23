@@ -1,4 +1,13 @@
-import { applyDraft, draftFromWishlist, emptyDraft, slugify, uniqueId, validateDraft } from "./reviewDraft";
+import reviewsJson from "../data/reviews.json";
+import {
+  applyDraft,
+  draftFromReview,
+  draftFromWishlist,
+  emptyDraft,
+  slugify,
+  uniqueId,
+  validateDraft,
+} from "./reviewDraft";
 
 const wishlistPlace = {
   id: "ssam",
@@ -85,4 +94,50 @@ test("reviewing a wishlist place keeps its id and links, without a new photo kee
 test("reviewing a wishlist place that is gone fails instead of creating a duplicate", () => {
   const draft = { ...draftFromWishlist(wishlistPlace), rating: 5, review: "Top." };
   expect(() => applyDraft([visitedPlace], draft)).toThrow("Quero ir");
+});
+
+const editedPlace = { ...visitedPlace, review: "Bom.", extra: "kept" };
+
+test("editing keeps the slot, id, photo, links and unknown fields", () => {
+  const draft = { ...draftFromReview(editedPlace), name: "Acervo", rating: 4, review: "Melhorou." };
+  const { reviews, entry } = applyDraft([editedPlace, wishlistPlace], draft);
+  expect(reviews.map((item) => item.id)).toEqual(["acervo-cafe", "ssam"]);
+  expect(entry).toEqual({ ...editedPlace, name: "Acervo", rating: 4, review: "Melhorou." });
+});
+
+test("closing adds the flag and reopening removes it", () => {
+  const closed = applyDraft([editedPlace], { ...draftFromReview(editedPlace), closed: true });
+  expect(closed.entry).toEqual({ ...editedPlace, closed: true });
+  const reopened = applyDraft(closed.reviews, { ...draftFromReview(closed.entry), closed: false });
+  expect(reopened.entry).toEqual(editedPlace);
+});
+
+test("moving the pin rebuilds both links", () => {
+  const { entry } = applyDraft([editedPlace], {
+    ...draftFromReview(editedPlace),
+    coordinates: { lat: -15.5, lng: -47.5 },
+  });
+  expect(entry.wazeUrl).toContain("ll=-15.5,-47.5");
+  expect(entry.googleMapsUrl).toContain("api=1");
+});
+
+test("renaming refreshes a Google Maps link that was built from the old name", () => {
+  const created = applyDraft([], filledDraft()).entry;
+  const { entry } = applyDraft([created], { ...draftFromReview(created), name: "Nome Novo" });
+  expect(entry.googleMapsUrl).toContain("Nome%20Novo");
+  expect(entry.wazeUrl).toBe(created.wazeUrl);
+});
+
+test("editing a review that is gone fails", () => {
+  expect(() => applyDraft([wishlistPlace], draftFromReview(editedPlace))).toThrow("não existe mais");
+});
+
+test("every published review can be edited, and saving it untouched changes nothing", () => {
+  const visited = reviewsJson.filter((item) => item.status === "visited");
+  expect(visited.length).toBeGreaterThan(0);
+  visited.forEach((item) => {
+    const draft = draftFromReview(item);
+    expect(validateDraft(draft, { requirePhoto: false, currentRating: item.rating })).toEqual({});
+    expect(applyDraft(reviewsJson, draft).reviews).toEqual(reviewsJson);
+  });
 });

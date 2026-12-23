@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { ClosedTag } from "./ClosedTag";
 
 const PAGE_SIZE = 10;
 
@@ -20,6 +21,7 @@ export function RestaurantList({
   restaurants,
   selectedRestaurant,
   onSelectRestaurant,
+  onEditReview,
 }) {
   const [page, setPage] = useState(1);
   const pageCount = Math.max(1, Math.ceil(restaurants.length / PAGE_SIZE));
@@ -81,7 +83,7 @@ export function RestaurantList({
           <tbody>
             {restaurants.length === 0 ? (
               <tr className="restaurant-table__row restaurant-table__row--empty">
-                <td colSpan={4}>Nenhum local nessa categoria — troque o filtro acima.</td>
+                <td colSpan={4}>Nenhum local encontrado. Tente outra busca ou troque o filtro acima.</td>
               </tr>
             ) : (
               pageItems.map((restaurant) => {
@@ -100,7 +102,9 @@ export function RestaurantList({
                     }}
                     aria-selected={selected}
                   >
-                    <td className="restaurant-table__cell-name">{restaurant.name}</td>
+                    <td className="restaurant-table__cell-name">
+                      {restaurant.name} {restaurant.closed ? <ClosedTag /> : null}
+                    </td>
                     <td>{restaurant.neighborhood}</td>
                     <td>
                       <span className="restaurant-table__tag">{restaurant.category}</span>
@@ -167,6 +171,7 @@ export function RestaurantList({
               <h3 id="review-panel-heading" className="review-panel__title">
                 {selectedRestaurant.name}
               </h3>
+              {selectedRestaurant.closed ? <ClosedTag /> : null}
               <dl className="review-panel__meta-grid">
                 <div>
                   <dt>Bairro</dt>
@@ -205,6 +210,15 @@ export function RestaurantList({
             <a href={selectedRestaurant.wazeUrl} target="_blank" rel="noreferrer" className="review-panel__btn review-panel__btn--outline">
               Waze
             </a>
+            {onEditReview ? (
+              <button
+                type="button"
+                className="review-panel__btn review-panel__btn--outline"
+                onClick={() => onEditReview(selectedRestaurant.id)}
+              >
+                Editar review
+              </button>
+            ) : null}
           </div>
         </article>
       ) : null}

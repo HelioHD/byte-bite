@@ -34,7 +34,7 @@ export function Wishlist({
       </div>
 
       {restaurants.length === 0 ? (
-        <p className="wishlist__empty">Nenhum lugar nessa categoria — troque o filtro acima.</p>
+        <p className="wishlist__empty">Nenhum lugar encontrado. Tente outra busca ou troque o filtro acima.</p>
       ) : (
         <ul className="wish-grid">
           {restaurants.map((restaurant) => (

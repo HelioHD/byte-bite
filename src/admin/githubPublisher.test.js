@@ -1,5 +1,5 @@
 import { publishDraft, REVIEWS_PATH } from "./githubPublisher";
-import { emptyDraft } from "./reviewDraft";
+import { draftFromReview, emptyDraft } from "./reviewDraft";
 
 const BRANCH = "mainhttps/github.com/HelioHD/HelioHD";
 const REPO_URL = "https://api.github.com/repos/HelioHD/byte-bite";
@@ -108,4 +108,17 @@ test("explains a token without write access", async () => {
 test("reports a network failure without losing the draft", async () => {
   const fetchImpl = () => Promise.reject(new TypeError("Failed to fetch"));
   await expect(publishDraft("tok", draft, { fetchImpl, now })).rejects.toThrow("rascunho fica salvo");
+});
+
+test("an edit without a new photo commits only reviews.json", async () => {
+  const published = { ...draft, id: "cafe-novo", status: "visited", imageUrl: "/a.jpg", mapLogoUrl: "/a.jpg" };
+  const github = fakeGitHub({ reviews: [published] });
+  const edit = { ...draftFromReview(published), closed: true };
+  await publishDraft("tok", edit, { fetchImpl: github.fetchImpl, now });
+
+  const tree = github.calls.find((call) => call.path === "/git/trees").body;
+  expect(tree.tree.map((item) => item.path)).toEqual([REVIEWS_PATH]);
+  expect(JSON.parse(github.blobs["blob-0"].content)[0].closed).toBe(true);
+  const commit = github.calls.find((call) => call.path === "/git/commits").body;
+  expect(commit.message).toMatch(/^feat: edita review de Café Novo/);
 });

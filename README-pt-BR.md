@@ -7,6 +7,8 @@ Um código só, dois destinos: o site e um app Android.
 
 - **Mapa** com pinos agrupados (Leaflet + mapa vetorial MapLibre do OpenFreeMap).
 - **Lista** com filtro por categoria, e a lista "quero ir".
+- **Busca** por nome, tipo, bairro ou descrição, sem ligar pra acento; filtra as duas listas e o mapa.
+- **Tag FECHADO** (`"closed": true` nos dados) pra lugar que fechou: o review continua, o pino fica cinza.
 - **Cada review** abre no Google Maps ou no Waze.
 
 Todos os dados ficam em [`src/data/reviews.json`](src/data/reviews.json); as fotos, em `public/images`.
@@ -51,12 +53,17 @@ Não tem servidor: o app commita direto neste repositório pela API do GitHub, e
 4. **Publicar** faz um commit só, com a foto em `public/images/restaurants/` e o `src/data/reviews.json`
    atualizado. Se a branch andou no meio do caminho, ele tenta de novo uma vez em cima da versão nova.
 
+Pra mudar um review já publicado, usa **Editar review** no próprio review ou na tela de admin. Dá pra mudar todos
+os campos, a foto é opcional, e a caixinha no topo liga ou desliga a tag FECHADO.
+
 O que o app faz com os dados:
 
 - A foto é recodificada em JPEG, 1280 px no lado maior, o que também **apaga o EXIF** (incluindo o GPS da câmera).
 - Cada foto ganha um nome novo (`<id>-<hora>.jpg`), então uma cópia velha dentro do APK ou em cache nunca esconde a nova.
 - Review novo entra no fim da lista; um lugar da "Quero ir" avaliado mantém id e links e também vai pro fim. Os
   links de Google Maps e Waze saem do nome e do GPS.
+- Review editado mantém o id e a posição na lista. Os links de mapa só são refeitos quando a localização muda, ou
+  quando o link tinha sido montado com um nome ou bairro que mudou.
 - O formulário fica salvo no celular enquanto você digita, então fechar o app ou falhar a publicação não perde o rascunho.
 - O log da ponte do Capacitor está desligado (`loggingBehavior: "none"`). Em build debug ele imprime no logcat
   cada chamada de plugin com os argumentos, e isso incluiria o token.

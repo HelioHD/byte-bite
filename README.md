@@ -7,6 +7,8 @@ One codebase, two targets: the website and an Android app.
 
 - **Map** with clustered pins (Leaflet + MapLibre vector tiles from OpenFreeMap).
 - **List** with category filters, plus a "want to go" list.
+- **Search** by name, type, neighborhood or description, ignoring accents; it filters both lists and the map.
+- **CLOSED tag** (`"closed": true` in the data) for places that shut down: the review stays, the pin turns gray.
 - **Each review** opens Google Maps or Waze.
 
 All data lives in [`src/data/reviews.json`](src/data/reviews.json); photos are in `public/images`.
@@ -53,12 +55,17 @@ API, and Vercel rebuilds the site on the push.
 4. **Publish** makes one commit with the photo in `public/images/restaurants/` and the updated
    `src/data/reviews.json`. If the branch moved in between, it retries once on top of the new head.
 
+To change a published review, use **Edit review** in the review itself or in the admin screen. Every field can
+change, the photo is optional, and the checkbox at the top turns the CLOSED tag on or off.
+
 What the app does with the data:
 
 - The photo is re-encoded to JPEG, 1280 px on the long side, which also **drops the EXIF** (camera GPS included).
 - Each photo gets a new file name (`<id>-<time>.jpg`), so an old copy inside the APK or in a cache never hides it.
 - A new review goes to the end of the list; a reviewed "want to go" place keeps its id and links and also moves
   to the end. Google Maps and Waze links are built from the name and the GPS.
+- An edited review keeps its id and its place in the list. Its map links are only rebuilt when the location
+  changes, or when a link was built from a name or neighborhood that changed.
 - The form is saved on the phone while you type, so a closed app or a failed publish keeps the draft.
 - Capacitor's bridge logging is off (`loggingBehavior: "none"`). In debug builds it prints every plugin call
   with its arguments to logcat, and that would include the token.
