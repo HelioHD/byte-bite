@@ -250,7 +250,8 @@
       "lng": -47.8855575
     },
     "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Aflora%20Bar%20107%2C%20Asa%20Norte%2C%20Bras%C3%ADlia%2C%20DF",
-    "wazeUrl": "https://www.waze.com/ul?ll=-15.7653794,-47.8855575&navigate=yes"
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.7653794,-47.8855575&navigate=yes",
+    "closed": true
   },
   {
     "id": "gomes-e-bebes-307",
