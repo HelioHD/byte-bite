@@ -33,7 +33,8 @@
       "lng": -47.89392912436828
     },
     "googleMapsUrl": "https://www.google.com.br/maps/place/ACERVO+CAF%C3%89+-+Asa+Norte/@-15.7365545,-47.8943937,18.46z/data=!4m6!3m5!1s0x935a3bba7d13dbe1:0x95a90f700a8d0199!8m2!3d-15.7370075!4d-47.8940727!16s%2Fg%2F11l6jd2xx6?hl=pt-BR&entry=ttu&g_ep=EgoyMDI2MDQyOS4wIKXMDSoASAFQAw%3D%3D",
-    "wazeUrl": "https://www.waze.com/pt-BR/live-map/directions/br/df/acervo-cafe-asa-norte?to=place.ChIJ4dsTfbo7WpMRmQGNCnAPqZU"
+    "wazeUrl": "https://www.waze.com/pt-BR/live-map/directions/br/df/acervo-cafe-asa-norte?to=place.ChIJ4dsTfbo7WpMRmQGNCnAPqZU",
+    "closed": true
   },
   {
     "id": "tudo-trigo",
