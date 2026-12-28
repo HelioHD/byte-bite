@@ -940,11 +940,11 @@
   {
     "id": "sante-13-asa-norte",
     "name": "Santé 13 Asa Norte",
-    "category": "Bar",
+    "category": "Restaurante",
     "neighborhood": "Asa Norte",
     "status": "visited",
     "rating": 4.5,
-    "description": "Bar pra tomar uma com a galera.",
+    "description": "Restaurante com clima agradável para data.",
     "review": "O lugar é bom, mas percebi que não é feito para quem vai sozinho. Me senti bastante incomodado por estar sozinho à mesa — embora isso talvez seja só impressão minha. É caro? Sim, com certeza, mas vale a pena para comemorar algo especial.",
     "imageUrl": "/images/restaurants/sante-13-asa-norte.jpg",
     "mapLogoUrl": "/images/restaurants/sante-13-asa-norte.jpg",
