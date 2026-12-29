@@ -1764,5 +1764,1285 @@
     },
     "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Ambar%2C%20Asa%20Norte%2C%20Bras%C3%ADlia%2C%20DF",
     "wazeUrl": "https://www.waze.com/ul?ll=-15.798786,-47.8831396&navigate=yes"
+  },
+  {
+    "id": "caminito-parrilla-asa-sul",
+    "name": "Caminito Parrilla - Asa Sul",
+    "category": "Carnes",
+    "neighborhood": "Asa Sul",
+    "status": "visited",
+    "rating": 4.5,
+    "description": "Casa de carnes argentinas.",
+    "review": "Não entendo o hype. Temos lugares ótimos em Brasília que fazem uma carne bem melhor que a deles. Mas não é ruim, não me entenda mal, só me parece um lugar pra você tirar foto e confraternizar com a galera. O ambiente é bonito (obviamente) e o atendimento é ok, não é maravilhoso, mas é ok. O preço, vou ser sincero, acho pesado pela qualidade. Por mim fica caro, mas está na média.",
+    "imageUrl": "/images/restaurants/caminito-parrilla-asa-sul.jpg",
+    "mapLogoUrl": "/images/restaurants/caminito-parrilla-asa-sul.jpg",
+    "coordinates": {
+      "lat": -15.8133934,
+      "lng": -47.8906525
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Caminito%20Parrilla%20-%20Asa%20Sul&query_place_id=ChIJvzCA0gk7WpMRg9CQYTcBK0s",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.8133934,-47.8906525&navigate=yes"
+  },
+  {
+    "id": "vasto-restaurante-108-sul",
+    "name": "Vasto Restaurante 108 Sul",
+    "category": "Carnes",
+    "neighborhood": "Asa Sul",
+    "status": "visited",
+    "rating": 2.5,
+    "description": "Casa de carnes e outras coisas.",
+    "review": "O meu review faz parte de uma única experiência que eu tive nesse lugar... Infelizmente, o atendimento foi o pior de todos os lugares que eu já fui. Eu senti uma soberba em todo mundo que me atendeu, parecia que eles não me queriam ali, mesmo pagando caro nesse lugarzinho. Eu não recomendo o lugar pra ninguém. Não que a comida seja ruim e tals, mas esse atendimento ridículo deles foi o estopim pra eu nunca mais pisar lá. Estou sendo sincero, mas você pode ter uma experiência diferente.",
+    "imageUrl": "/images/restaurants/vasto-restaurante-108-sul.jpg",
+    "mapLogoUrl": "/images/restaurants/vasto-restaurante-108-sul.jpg",
+    "coordinates": {
+      "lat": -15.8148924,
+      "lng": -47.9032738
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Vasto%20Restaurante%20108%20Sul%3A%20Parrilla%2C%20Sushi%2C%20Carnes%2C%20Vinho%2C%20Chopp%2C%20Delivery%20DF&query_place_id=ChIJfxpE3ZE7WpMR8Idizt_DlWU",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.8148924,-47.9032738&navigate=yes"
+  },
+  {
+    "id": "meatz-burger-asa-sul",
+    "name": "Meatz Burger - Asa Sul",
+    "category": "Hamburguer",
+    "neighborhood": "Asa Sul",
+    "status": "visited",
+    "rating": 5,
+    "description": "Hamburgueria.",
+    "review": "O simples bem feito. Eu já tinha falado do da Asa Norte, mas o da Asa Sul é na mesma linha: simples e bem feito, preço honesto e atendimento normal. Quer comer um hambúrguer do nada? Sem nada especial? Vai nele e coma bem.",
+    "imageUrl": "/images/restaurants/meatz-burger-asa-sul.jpg",
+    "mapLogoUrl": "/images/restaurants/meatz-burger-asa-sul.jpg",
+    "coordinates": {
+      "lat": -15.8111135,
+      "lng": -47.897825
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Meatz%20Burger%20-%20Asa%20Sul%20-%20Hamburgueria&query_place_id=ChIJS886Oe86WpMRC-fwfLQLc6A",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.8111135,-47.897825&navigate=yes"
+  },
+  {
+    "id": "l-entrecote-de-paris",
+    "name": "L'Entrecôte de Paris",
+    "category": "Carnes",
+    "neighborhood": "Asa Sul",
+    "status": "visited",
+    "rating": 4.5,
+    "description": "Famoso restaurante de rodízio de batata com um entrecôte por gramatura.",
+    "review": "É um caso de amor e ódio: às vezes o atendimento é ótimo, mas às vezes deixa a desejar (já tive que esperar papo de 1h pra receber meu prato...). Mas, tirando isso, é bom: a batata sempre fresca e seca, e o molho maravilhoso também. É uma experiência que vale, mas vai sabendo que é literalmente batata, molho e carne bem feitos. Sim, é um pouco caro, mas vale.",
+    "imageUrl": "/images/restaurants/l-entrecote-de-paris.jpg",
+    "mapLogoUrl": "/images/restaurants/l-entrecote-de-paris.jpg",
+    "coordinates": {
+      "lat": -15.8092268,
+      "lng": -47.885014
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=L'Entrec%C3%B4te%20de%20Paris&query_place_id=ChIJe5QMt64TWpMR03hZPIdEpD8",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.8092268,-47.885014&navigate=yes"
+  },
+  {
+    "id": "ricco-burger-asa-sul",
+    "name": "Ricco Burger - Asa Sul",
+    "category": "Hamburguer",
+    "neighborhood": "Asa Sul",
+    "status": "visited",
+    "rating": 5,
+    "description": "Hamburgueria.",
+    "review": "Em resumo, tudo é bom. O preço é ok e o ambiente é bom e organizado. Meu ponto é na batata: eles têm uma batata temperada com lemon pepper que é boa nos primeiros segundos, mas depois você fica de saco cheio porque é forte.",
+    "imageUrl": "/images/restaurants/ricco-burger-asa-sul.jpg",
+    "mapLogoUrl": "/images/restaurants/ricco-burger-asa-sul.jpg",
+    "coordinates": {
+      "lat": -15.8114161,
+      "lng": -47.9017218
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Ricco%20Burger%20-%20Asa%20Sul&query_place_id=ChIJ0wbTnKc7WpMRw7d9DOZ32K0",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.8114161,-47.9017218&navigate=yes"
+  },
+  {
+    "id": "made-in-japan-asa-sul",
+    "name": "Made in Japan - Asa Sul",
+    "category": "Japonesa",
+    "neighborhood": "Asa Sul",
+    "status": "visited",
+    "rating": 4.5,
+    "description": "Sushi à la carte.",
+    "review": "Não é rodízio, é à la carte. O atendimento é bom e o ambiente é muito lindo. Vale a experiência, mas o preço é salgadinho pela qualidade (não é ruim, mas já comi melhores). Tirando isso, é um bom local pra ir com amigos e talvez até um date, porque tem a parte de entrar com os pés na água, aí é interessante.",
+    "imageUrl": "/images/restaurants/made-in-japan-asa-sul.jpg",
+    "mapLogoUrl": "/images/restaurants/made-in-japan-asa-sul.jpg",
+    "coordinates": {
+      "lat": -15.823624,
+      "lng": -47.9007045
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=MADE%20IN%20JAPAN%20-%20ASA%20SUL&query_place_id=ChIJUcPvaKovWpMRhpMXQUvEFMQ",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.823624,-47.9007045&navigate=yes"
+  },
+  {
+    "id": "casa-almeria",
+    "name": "Casa Almeria",
+    "category": "Cafeteria",
+    "neighborhood": "Asa Sul",
+    "status": "visited",
+    "rating": 5,
+    "description": "Cafeteria/Padaria.",
+    "review": "Muiiito bom! Nossa, o sanduíche de focaccia e presunto parma é maravilhoso pra tomar com um cafezinho. Lá eles têm uma cesta de café da manhã que faz sentido pra presentear. É um pouco caro, mas vale a pena a experiência. O atendimento é bom também.",
+    "imageUrl": "/images/restaurants/casa-almeria.jpg",
+    "mapLogoUrl": "/images/restaurants/casa-almeria.jpg",
+    "coordinates": {
+      "lat": -15.8064413,
+      "lng": -47.8940539
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Casa%20Almeria&query_place_id=ChIJU4Grykc7WpMRKs7GeekXZ4o",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.8064413,-47.8940539&navigate=yes"
+  },
+  {
+    "id": "restaurante-e-pizzaria-sao-paulo",
+    "name": "Restaurante e Pizzaria São Paulo",
+    "category": "Pizzaria",
+    "neighborhood": "Asa Sul",
+    "status": "visited",
+    "rating": 1.5,
+    "description": "Pizzaria rodízio.",
+    "review": "Cuidado, viu? kkkkkkkkkk A pizzaria é padrão, mas nunca vi um lugar tão perigoso na Asa Sul. Não sei o que acontece, mas sempre acontece algo lá: muitas brigas, muitos moradores de rua e ainda tem relatos de amigos falando sobre tiroteio e roubo de carro.",
+    "imageUrl": "/images/restaurants/restaurante-e-pizzaria-sao-paulo.jpg",
+    "mapLogoUrl": "/images/restaurants/restaurante-e-pizzaria-sao-paulo.jpg",
+    "coordinates": {
+      "lat": -15.8202077,
+      "lng": -47.9117384
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Restaurante%20e%20Pizzaria%20S%C3%A3o%20Paulo&query_place_id=ChIJ0005BrI6WpMRv7pIR3gTgDg",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.8202077,-47.9117384&navigate=yes"
+  },
+  {
+    "id": "cinco-estrelas-casa-de-paes-asa-sul",
+    "name": "Cinco Estrelas Casa de Pães - Asa Sul",
+    "category": "Padaria",
+    "neighborhood": "Asa Sul",
+    "status": "visited",
+    "rating": 5,
+    "description": "Padaria com lanches e doces.",
+    "review": "É bom, tudo bem feito e gostoso. É um pouco carinho, mas normal da Asa Sul. Atendimento normal também, nada demais. O ambiente é bem gostoso de ficar. E detalhe: eu nunca tinha comido o bolo deles, ganhei um de aniversário da minha amiga Dani e slc, MUIIITO bom.",
+    "imageUrl": "/images/restaurants/cinco-estrelas-casa-de-paes-asa-sul.jpg",
+    "mapLogoUrl": "/images/restaurants/cinco-estrelas-casa-de-paes-asa-sul.jpg",
+    "coordinates": {
+      "lat": -15.8303801,
+      "lng": -47.9163988
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Cinco%20Estrelas%20Casa%20de%20P%C3%A3es%20Asa%20Sul%3A%20Caf%C3%A9%2C%20Lanche%2C%20Delivery%20Bras%C3%ADlia%20DF&query_place_id=ChIJQ070Ghk7WpMREV25_JOomb4",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.8303801,-47.9163988&navigate=yes"
+  },
+  {
+    "id": "sunsaki-brasilia",
+    "name": "Sunsaki Brasília",
+    "category": "Japonesa",
+    "neighborhood": "Asa Sul",
+    "status": "visited",
+    "rating": 5,
+    "description": "Rodízio de sushi.",
+    "review": "É um local bem confortável, bonito e acolhedor. Esse é um lugar bom pra date. É caro? Sim, mas vale a pena, apesar de não ser o sushi tradicional e sim um sushi mais de performance. O atendimento é muito bom. Se você for de carro, vale a pena procurar um estacionamento perto do restaurante: aqueles estacionamentos da comercial da Rua dos Restaurantes são perigosinhos e sempre tem gente pedindo coisa, é um saco.",
+    "imageUrl": "/images/restaurants/sunsaki-brasilia.jpg",
+    "mapLogoUrl": "/images/restaurants/sunsaki-brasilia.jpg",
+    "coordinates": {
+      "lat": -15.8135559,
+      "lng": -47.8908793
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Sunsaki%20Bras%C3%ADlia&query_place_id=ChIJR8nvKzolWpMRLMktG4gdc_o",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.8135559,-47.8908793&navigate=yes"
+  },
+  {
+    "id": "baco-pizzaria",
+    "name": "Baco Pizzaria",
+    "category": "Pizzaria",
+    "neighborhood": "Asa Sul",
+    "status": "visited",
+    "rating": 5,
+    "description": "Pizzaria estilo napoletana.",
+    "review": "Muito bom! Não é rodízio, mas vale muito a pena essa pizzaria, principalmente pra quem gosta de uma pizza leve e bem feita. O atendimento é muito bom e o ambiente também é bem bonito e confortável. O preço? Altinho, mas vale o valor.",
+    "imageUrl": "/images/restaurants/baco-pizzaria.jpg",
+    "mapLogoUrl": "/images/restaurants/baco-pizzaria.jpg",
+    "coordinates": {
+      "lat": -15.8232009,
+      "lng": -47.9006855
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Baco%20Pizzaria&query_place_id=ChIJVVVVVbQ6WpMRSxb48ZwgwgA",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.8232009,-47.9006855&navigate=yes"
+  },
+  {
+    "id": "infinu-comunidade-criativa",
+    "name": "Infinu Comunidade Criativa",
+    "category": "Variedades",
+    "neighborhood": "Asa Sul",
+    "status": "visited",
+    "rating": 5,
+    "description": "Centro cultural e espaço coletivo.",
+    "review": "Cara, você não dá nada pelo local, mas o rolê é bom, viu? Tem alguns shows interessantes, comida boa e umas lojas da comunidade local de Brasília bem interessantes. E é pra todos os públicos: já vi do forrozeiro até o metaleiro. É bem da hora, e lá vende uns discos e tals. Eu gosto muito.",
+    "imageUrl": "/images/restaurants/infinu-comunidade-criativa.jpg",
+    "mapLogoUrl": "/images/restaurants/infinu-comunidade-criativa.jpg",
+    "coordinates": {
+      "lat": -15.8091221,
+      "lng": -47.9014552
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Infinu%20Comunidade%20Criativa&query_place_id=ChIJK1vHpMM7WpMRKSpYJfwQixE",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.8091221,-47.9014552&navigate=yes"
+  },
+  {
+    "id": "na-venda-bar",
+    "name": "Na Venda Bar",
+    "category": "Bar",
+    "neighborhood": "Asa Sul",
+    "status": "visited",
+    "rating": 2,
+    "description": "Gastrobar.",
+    "review": "Sinceramente? Ruim. Atendimento ruim, parece que não querem te atender. Comida ruim (arroz feito com alho queimado, com o sabor forte demais, e erraram o ponto da carne) e ambiente ruim também, com cheiro de xixi azedo forte demais. O preço é barato, mas tu paga com o resto, por isso é barato.",
+    "imageUrl": "/images/restaurants/na-venda-bar.jpg",
+    "mapLogoUrl": "/images/restaurants/na-venda-bar.jpg",
+    "coordinates": {
+      "lat": -15.8268579,
+      "lng": -47.9065308
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Na%20Venda%20Bar&query_place_id=ChIJn5uZ8UslWpMRiV-yfJUp4O0",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.8268579,-47.9065308&navigate=yes"
+  },
+  {
+    "id": "belini-pani-e-gastronomia",
+    "name": "Belini Pani e Gastronomia",
+    "category": "Padaria",
+    "neighborhood": "Asa Sul",
+    "status": "visited",
+    "rating": 4.5,
+    "description": "Padaria e cafeteria.",
+    "review": "Atendimento ok, espaço confortável pra trabalhar, mas o preço é meio cheio. Não é tão caro, mas tem coisa que não faz sentido ser tão \"alta\". Mas é um bom lugar pra você tomar um café, fazer uma reunião ou fazer um brunch com as amigas.",
+    "imageUrl": "/images/restaurants/belini-pani-e-gastronomia.jpg",
+    "mapLogoUrl": "/images/restaurants/belini-pani-e-gastronomia.jpg",
+    "coordinates": {
+      "lat": -15.826276,
+      "lng": -47.9191523
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Belini%20Pani%20e%20Gastronomia&query_place_id=ChIJcVmg6FQlWpMRlMweLzl7s54",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.826276,-47.9191523&navigate=yes"
+  },
+  {
+    "id": "juvenal-brasa-207-sul",
+    "name": "Juvenal Brasa 207 Sul",
+    "category": "Bar",
+    "neighborhood": "Asa Sul",
+    "status": "visited",
+    "rating": 4.5,
+    "description": "Gastrobar.",
+    "review": "Vamos lá: é um lugar ok. Os drinks são ruins, mas as comidas são justas: o gosto é ok e o preço é ok também. O atendimento peca em alguns pontos, mas em geral é ok. Em resumo, é um lugar ok. Bom pra você almoçar com uma galera, mas nada demais.",
+    "imageUrl": "/images/restaurants/juvenal-brasa-207-sul.jpg",
+    "mapLogoUrl": "/images/restaurants/juvenal-brasa-207-sul.jpg",
+    "coordinates": {
+      "lat": -15.8188137,
+      "lng": -47.8997987
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Juvenal%20Brasa%20207%20Sul%3A%20Carnes%20na%20Brasa%2C%20Parrilla%2C%20Almo%C3%A7o%2C%20Happy%20Hour%2C%20M%C3%BAsica%20Ao%20Vivo%2C%20Petiscos%20e%20Mais&query_place_id=ChIJZXELCNYvWpMR4Ue4_owAp8o",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.8188137,-47.8997987&navigate=yes"
+  },
+  {
+    "id": "uzuk-sushi-asa-sul",
+    "name": "Uzuk Sushi - Asa Sul",
+    "category": "Japonesa",
+    "neighborhood": "Asa Sul",
+    "status": "visited",
+    "rating": 5,
+    "description": "Rodízio de sushi.",
+    "review": "É justo: rodízio \"barato\" (preço justo por estar na Asa Sul), sushi bem feito e fresco, ambiente também bem tranquilo, nada a reclamar. O atendimento é bem bom também e tomaram cuidado na entrega dos camarões, já que eu tenho alergia e minha amiga não. Então eles avisaram o que era camarão e estavam atentos.",
+    "imageUrl": "/images/restaurants/uzuk-sushi-asa-sul.jpg",
+    "mapLogoUrl": "/images/restaurants/uzuk-sushi-asa-sul.jpg",
+    "coordinates": {
+      "lat": -15.8094196,
+      "lng": -47.8852204
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Uzuk%20Sushi%3A%20Rod%C3%ADzio%2C%20Culin%C3%A1ria%20japonesa%2C%20Yakisoba%2C%20Sashimi%2C%20Temaki%2C%20Asa%20Sul&query_place_id=ChIJ_csvFVo7WpMRudNpCUr0Mmk",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.8094196,-47.8852204&navigate=yes"
+  },
+  {
+    "id": "la-boca-sandwicheria-e-hamburguer-asa-sul",
+    "name": "La Boca Sandwicheria e Hambúrguer - Asa Sul",
+    "category": "Hamburguer",
+    "neighborhood": "Asa Sul",
+    "status": "visited",
+    "rating": 5,
+    "description": "Hamburgueria e sandwicheria.",
+    "review": "Cara, me impressionou: bem feito, gostoso e barato. O local não é tãão bonitinho, mas é bem organizado e vale a pena. O atendimento também foi muito bom.",
+    "imageUrl": "/images/restaurants/la-boca-sandwicheria-e-hamburguer-asa-sul.jpg",
+    "mapLogoUrl": "/images/restaurants/la-boca-sandwicheria-e-hamburguer-asa-sul.jpg",
+    "coordinates": {
+      "lat": -15.8183981,
+      "lng": -47.8960602
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=La%20Boca%20Sandwicheria%20e%20Hamb%C3%BArguer%20-%20Asa%20Sul&query_place_id=ChIJ03EOPb87WpMRhvsxFkI7G7U",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.8183981,-47.8960602&navigate=yes"
+  },
+  {
+    "id": "caseratto-df",
+    "name": "Caseratto DF",
+    "category": "Restaurante",
+    "neighborhood": "Asa Sul",
+    "status": "visited",
+    "rating": 5,
+    "description": "Restaurante.",
+    "review": "Cara, maravilhoso! O cardápio físico é meu xodó, se todo restaurante tivesse um assim o mundo seria melhor. A comida é muiiito boa, tudo bem feito. Atendimento maravilhoso e o preço é justo e bom demais. Drinks muito bons e bem feitos e, além disso, o pudim de lá é muito bom.",
+    "imageUrl": "/images/restaurants/caseratto-df.jpg",
+    "mapLogoUrl": "/images/restaurants/caseratto-df.jpg",
+    "coordinates": {
+      "lat": -15.8185726,
+      "lng": -47.8955034
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Caseratto%20DF&query_place_id=ChIJDVM7QwE7WpMROkGl2UJmw3Y",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.8185726,-47.8955034&navigate=yes"
+  },
+  {
+    "id": "bloco-c",
+    "name": "Bloco C",
+    "category": "Restaurante",
+    "neighborhood": "Asa Sul",
+    "status": "visited",
+    "rating": 5,
+    "description": "Restaurante contemporâneo.",
+    "review": "Cara, é um evento ir nesse lugar. É caro? Sim, mas vale o preço. Tudo muito bom: atendimento, ambiente e sabor da comida. Recomendo a lasanha, é a melhor que você vai comer. Obviamente eu entendo que é caro, mas se você quer comer algo especial num dia especial, ali é o lugar. Ótimo pra date e pra comemorar algo.",
+    "imageUrl": "/images/restaurants/bloco-c.jpg",
+    "mapLogoUrl": "/images/restaurants/bloco-c.jpg",
+    "coordinates": {
+      "lat": -15.8271753,
+      "lng": -47.9101552
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Bloco%20C&query_place_id=ChIJ15B0JkslWpMRgVaDeEqf7O0",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.8271753,-47.9101552&navigate=yes"
+  },
+  {
+    "id": "rio-bistro-e-lounge",
+    "name": "Rio Bistrô e Lounge",
+    "category": "Restaurante",
+    "neighborhood": "Asa Sul",
+    "status": "visited",
+    "rating": 5,
+    "description": "Restaurante com culinária \"carioca\".",
+    "review": "Meu lugar favorito por muito tempo. Nenhum restaurante bate de frente com ele na caipirinha, até então foi a melhor que já tomei. A comida é muito boa também e o ambiente é lindíssimo. Não é à toa que você precisa chegar um pouco antes no horário do almoço pra conseguir um lugar. Atendimento nota 10 e tudo muito bom. O preço? É altinho, mas vale a pena, é bem servido.",
+    "imageUrl": "/images/restaurants/rio-bistro-e-lounge.jpg",
+    "mapLogoUrl": "/images/restaurants/rio-bistro-e-lounge.jpg",
+    "coordinates": {
+      "lat": -15.813488,
+      "lng": -47.8904609
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Rio%20Bistr%C3%B4%20e%20Lounge&query_place_id=ChIJxx4U9sY6WpMRv5Ao7fjG9r8",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.813488,-47.8904609&navigate=yes"
+  },
+  {
+    "id": "chicago-prime",
+    "name": "Chicago Prime",
+    "category": "Carnes",
+    "neighborhood": "Asa Sul",
+    "status": "visited",
+    "rating": 4,
+    "description": "Churrasco.",
+    "review": "Vamos lá: é um lugar bonito, atendimento ok, carnes bem feitas, mas vale o preço? Acho que não, é bem caro pra não ser uma coisa WOW OMG.",
+    "imageUrl": "/images/restaurants/chicago-prime.jpg",
+    "mapLogoUrl": "/images/restaurants/chicago-prime.jpg",
+    "coordinates": {
+      "lat": -15.8271649,
+      "lng": -47.9189552
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Chicago%20Prime&query_place_id=ChIJgc065lQlWpMR1iajQGK7tJk",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.8271649,-47.9189552&navigate=yes"
+  },
+  {
+    "id": "rossoni-pastelaria-e-carne-de-sol-asa-sul",
+    "name": "Rossoni Pastelaria e Carne de Sol - Asa Sul",
+    "category": "Restaurante",
+    "neighborhood": "Asa Sul",
+    "status": "visited",
+    "rating": 3.5,
+    "description": "Restaurante.",
+    "review": "Sei lá, fui umas 4x já e, porra, não tem padrão. Eu fui pelo rodízio de petisco: a primeira vez foi MUITO boa, mas na outra vez que eu fui estava murcho, frio e oleoso. Falo a mesma coisa dos drinks, é bem 8/80: tamanho diferente, sabor mais forte muitas vezes. E, sinceramente, atendimento meio meh. Falando de ambiente, é ok, mas tem hora que aparece uma galera meio esquisita.",
+    "imageUrl": "/images/restaurants/rossoni-pastelaria-e-carne-de-sol-asa-sul.jpg",
+    "mapLogoUrl": "/images/restaurants/rossoni-pastelaria-e-carne-de-sol-asa-sul.jpg",
+    "coordinates": {
+      "lat": -15.8120629,
+      "lng": -47.9014847
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Rossoni%20Pastelaria%20e%20Carne%20de%20Sol%20-%20Asa%20Sul&query_place_id=ChIJL4p5Z607WpMR7WHwQ-2dsTU",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.8120629,-47.9014847&navigate=yes"
+  },
+  {
+    "id": "constantina",
+    "name": "Constantina",
+    "category": "Cafeteria",
+    "neighborhood": "Asa Sul",
+    "status": "visited",
+    "rating": 4.5,
+    "description": "Cafeteria.",
+    "review": "Quem me acompanha no Insta sabe que é o lugar que eu mais vou pra trabalhar. Por quê? Tem um café bom, que é feito com o café da Famiglia Zancanaro (recomendo haha). É um lugar bom? Depende. Dá pra comer bem, dá pra tomar café tranquilo e tem outros drinks. Mas ainda assim não é um lugar UAU, que faz você indicar pra todo mundo. É muito bom pra trabalho, mas só isso. Não me leve a mal: tem doces bons, comidas boas, drinks bons, cafés bons e métodos diferentes de extração, só não é algo uau. Sinto que eles poderiam fazer mais. Sobre o atendimento, depende de quem te atende no dia: tem duplas que são ótimas, tem outras duplas que são só por Deus, mas ok.",
+    "imageUrl": "/images/restaurants/constantina.jpg",
+    "mapLogoUrl": "/images/restaurants/constantina.jpg",
+    "coordinates": {
+      "lat": -15.8222373,
+      "lng": -47.9013558
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Constantina&query_place_id=ChIJEeElZAk7WpMRGExJi9tYMBY",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.8222373,-47.9013558&navigate=yes"
+  },
+  {
+    "id": "mikami-hortifruti-e-produtos-orientais",
+    "name": "Mikami Hortifruti e Produtos Orientais",
+    "category": "Mercado",
+    "neighborhood": "Asa Sul",
+    "status": "visited",
+    "rating": 5,
+    "description": "Mercadinho oriental.",
+    "review": "Honesto. Variedade de produtos asiáticos e orientais. Tem de tudo: miojo coreano, produtos naturais asiáticos, utensílios, ingredientes e produtos pra você fazer alguma receita.",
+    "imageUrl": "/images/restaurants/mikami-hortifruti-e-produtos-orientais.jpg",
+    "mapLogoUrl": "/images/restaurants/mikami-hortifruti-e-produtos-orientais.jpg",
+    "coordinates": {
+      "lat": -15.8351932,
+      "lng": -47.9166497
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Mikami%20Hortifruti%20e%20Produtos%20Orientais&query_place_id=ChIJNfLnBFolWpMRPwI3AtUS1ko",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.8351932,-47.9166497&navigate=yes"
+  },
+  {
+    "id": "ernesto-cafes-especiais-asa-sul",
+    "name": "Ernesto Cafés Especiais Asa Sul",
+    "category": "Cafeteria",
+    "neighborhood": "Asa Sul",
+    "status": "wishlist",
+    "description": "Cafeteria pra um bom café.",
+    "imageUrl": "/images/restaurants/ernesto-cafes-especiais-asa-sul.jpg",
+    "mapLogoUrl": "/images/restaurants/ernesto-cafes-especiais-asa-sul.jpg",
+    "coordinates": {
+      "lat": -15.8306793,
+      "lng": -47.9242465
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Ernesto%20Caf%C3%A9s%20Especiais%20Asa%20Sul&query_place_id=ChIJn9mkIf8vWpMR7vnpF_m3nac",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.8306793,-47.9242465&navigate=yes"
+  },
+  {
+    "id": "restaurante-unv",
+    "name": "Restaurante UNV",
+    "category": "Restaurante",
+    "neighborhood": "Asa Sul",
+    "status": "wishlist",
+    "description": "Restaurante de cozinha variada.",
+    "imageUrl": "/images/restaurants/restaurante-unv.jpg",
+    "mapLogoUrl": "/images/restaurants/restaurante-unv.jpg",
+    "coordinates": {
+      "lat": -15.8234572,
+      "lng": -47.9050211
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Restaurante%20UNV&query_place_id=ChIJpb8WJUslWpMRquL7_68mfvY",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.8234572,-47.9050211&navigate=yes"
+  },
+  {
+    "id": "casa-doce-familia-artesanal",
+    "name": "Casa Doce Família Artesanal",
+    "category": "Sobremesas",
+    "neighborhood": "Asa Sul",
+    "status": "wishlist",
+    "description": "Doces artesanais.",
+    "imageUrl": "/images/restaurants/casa-doce-familia-artesanal.jpg",
+    "mapLogoUrl": "/images/restaurants/casa-doce-familia-artesanal.jpg",
+    "coordinates": {
+      "lat": -15.8227474,
+      "lng": -47.9139515
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Casa%20Doce%20Fam%C3%ADlia%20Artesanal&query_place_id=ChIJgUu-P606WpMR8Fh35aPGbt4",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.8227474,-47.9139515&navigate=yes"
+  },
+  {
+    "id": "paprica-burger-asa-sul",
+    "name": "Páprica Burger - Asa Sul",
+    "category": "Hamburguer",
+    "neighborhood": "Asa Sul",
+    "status": "wishlist",
+    "description": "Hamburgueria.",
+    "imageUrl": "/images/restaurants/paprica-burger-asa-sul.jpg",
+    "mapLogoUrl": "/images/restaurants/paprica-burger-asa-sul.jpg",
+    "coordinates": {
+      "lat": -15.7936374,
+      "lng": -47.8891612
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=P%C3%A1prica%20Burger%20-%20Asa%20Sul&query_place_id=ChIJD4luWuQ6WpMRLCqoIuJ42Fk",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.7936374,-47.8891612&navigate=yes"
+  },
+  {
+    "id": "hana-restaurante-japones",
+    "name": "Haná Restaurante Japonês",
+    "category": "Japonesa",
+    "neighborhood": "Asa Sul",
+    "status": "wishlist",
+    "description": "Culinária japonesa (sushi e cia).",
+    "imageUrl": "/images/restaurants/hana-restaurante-japones.jpg",
+    "mapLogoUrl": "/images/restaurants/hana-restaurante-japones.jpg",
+    "coordinates": {
+      "lat": -15.8228785,
+      "lng": -47.9010041
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Han%C3%A1%20Restaurante%20Japon%C3%AAs&query_place_id=ChIJMQDCDjUlWpMRn3jLFwmVj3g",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.8228785,-47.9010041&navigate=yes"
+  },
+  {
+    "id": "casa-de-biscoitos-mineiros-asa-sul",
+    "name": "Casa de Biscoitos Mineiros Asa Sul",
+    "category": "Cafeteria",
+    "neighborhood": "Asa Sul",
+    "status": "wishlist",
+    "description": "Café e biscoitos mineiros.",
+    "imageUrl": "/images/restaurants/casa-de-biscoitos-mineiros-asa-sul.jpg",
+    "mapLogoUrl": "/images/restaurants/casa-de-biscoitos-mineiros-asa-sul.jpg",
+    "coordinates": {
+      "lat": -15.8118896,
+      "lng": -47.8973919
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Casa%20de%20Biscoitos%20Mineiros%20Asa%20Sul&query_place_id=ChIJ8TJTVrY6WpMRQJvFb8dQW40",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.8118896,-47.8973919&navigate=yes"
+  },
+  {
+    "id": "shoio-sushi-lounge",
+    "name": "Shoio Sushi Lounge",
+    "category": "Japonesa",
+    "neighborhood": "Asa Sul",
+    "status": "wishlist",
+    "description": "Culinária japonesa (sushi e cia).",
+    "imageUrl": "/images/restaurants/shoio-sushi-lounge.jpg",
+    "mapLogoUrl": "/images/restaurants/shoio-sushi-lounge.jpg",
+    "coordinates": {
+      "lat": -15.804498,
+      "lng": -47.8852366
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Shoio%20Sushi%20Lounge&query_place_id=ChIJGRV5Jtk6WpMRdoOJxNFhAnU",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.804498,-47.8852366&navigate=yes"
+  },
+  {
+    "id": "sushi-sumo",
+    "name": "Sushi Sumo",
+    "category": "Japonesa",
+    "neighborhood": "Asa Sul",
+    "status": "wishlist",
+    "description": "Culinária japonesa (sushi e cia).",
+    "imageUrl": "/images/restaurants/sushi-sumo.jpg",
+    "mapLogoUrl": "/images/restaurants/sushi-sumo.jpg",
+    "coordinates": {
+      "lat": -15.8045664,
+      "lng": -47.8855379
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Sushi%20Sumo&query_place_id=ChIJQyoJk9A6WpMRMWm9HuPUnhc",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.8045664,-47.8855379&navigate=yes"
+  },
+  {
+    "id": "xique-xique-asa-sul",
+    "name": "Xique Xique Asa Sul",
+    "category": "Restaurante",
+    "neighborhood": "Asa Sul",
+    "status": "wishlist",
+    "description": "Carne de sol e comida nordestina.",
+    "imageUrl": "/images/restaurants/xique-xique-asa-sul.jpg",
+    "mapLogoUrl": "/images/restaurants/xique-xique-asa-sul.jpg",
+    "coordinates": {
+      "lat": -15.8147059,
+      "lng": -47.9029857
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Xique%20Xique%20Asa%20Sul%3A%20Carne%20de%20Sol%2C%20Happy%20Hour%2C%20Eventos%2C%20Delivery%20DF&query_place_id=ChIJT6qSw8k6WpMRezdCpR7LVhE",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.8147059,-47.9029857&navigate=yes"
+  },
+  {
+    "id": "pizzas-dom-bosco",
+    "name": "Pizzas Dom Bosco",
+    "category": "Pizzaria",
+    "neighborhood": "Asa Sul",
+    "status": "wishlist",
+    "description": "Pizzaria.",
+    "imageUrl": "/images/restaurants/pizzas-dom-bosco.jpg",
+    "mapLogoUrl": "/images/restaurants/pizzas-dom-bosco.jpg",
+    "coordinates": {
+      "lat": -15.8149663,
+      "lng": -47.9027916
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Pizzas%20Dom%20Bosco&query_place_id=ChIJa-etzbc6WpMRvCM1ocOYq1c",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.8149663,-47.9027916&navigate=yes"
+  },
+  {
+    "id": "villa-tevere",
+    "name": "Villa Tevere",
+    "category": "Italiana",
+    "neighborhood": "Asa Sul",
+    "status": "wishlist",
+    "description": "Cozinha italiana.",
+    "imageUrl": "/images/restaurants/villa-tevere.jpg",
+    "mapLogoUrl": "/images/restaurants/villa-tevere.jpg",
+    "coordinates": {
+      "lat": -15.8313928,
+      "lng": -47.9236507
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Villa%20Tevere&query_place_id=ChIJA2rpMf8vWpMRYJEwmui7Orc",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.8313928,-47.9236507&navigate=yes"
+  },
+  {
+    "id": "sesi-lab",
+    "name": "SESI Lab",
+    "category": "Museu",
+    "neighborhood": "Asa Sul",
+    "status": "wishlist",
+    "description": "Espaço de arte, ciência e tecnologia.",
+    "imageUrl": "/images/restaurants/sesi-lab.jpg",
+    "mapLogoUrl": "/images/restaurants/sesi-lab.jpg",
+    "coordinates": {
+      "lat": -15.7962956,
+      "lng": -47.8825388
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=SESI%20Lab-Espa%C3%A7o%20de%20Arte%2C%20Ci%C3%AAncia%20e%20Tecnologia&query_place_id=ChIJ0UU-Igo7WpMR3uP0CH-e4jQ",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.7962956,-47.8825388&navigate=yes"
+  },
+  {
+    "id": "yakinikuya-japanese-bbq",
+    "name": "Yakinikuya Japanese BBQ",
+    "category": "Japonesa",
+    "neighborhood": "Asa Sul",
+    "status": "wishlist",
+    "description": "Churrasco japonês.",
+    "imageUrl": "/images/restaurants/yakinikuya-japanese-bbq.jpg",
+    "mapLogoUrl": "/images/restaurants/yakinikuya-japanese-bbq.jpg",
+    "coordinates": {
+      "lat": -15.8045031,
+      "lng": -47.8851976
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Yakinikuya%20Japanese%20BBQ&query_place_id=ChIJoRvGet47WpMRDZglmoCYuns",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.8045031,-47.8851976&navigate=yes"
+  },
+  {
+    "id": "foster-s-burger-asa-sul",
+    "name": "Foster's Burger - Asa Sul",
+    "category": "Hamburguer",
+    "neighborhood": "Asa Sul",
+    "status": "wishlist",
+    "description": "Hamburgueria.",
+    "imageUrl": "/images/restaurants/foster-s-burger-asa-sul.jpg",
+    "mapLogoUrl": "/images/restaurants/foster-s-burger-asa-sul.jpg",
+    "coordinates": {
+      "lat": -15.8042187,
+      "lng": -47.8856228
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Foster's%20Burger%20-%20Asa%20Sul&query_place_id=ChIJC0WxmUA7WpMRl0taSV3yPRc",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.8042187,-47.8856228&navigate=yes"
+  },
+  {
+    "id": "veredas-grill",
+    "name": "Veredas Grill",
+    "category": "Restaurante",
+    "neighborhood": "Asa Sul",
+    "status": "wishlist",
+    "description": "Restaurante self-service.",
+    "imageUrl": "/images/restaurants/veredas-grill.jpg",
+    "mapLogoUrl": "/images/restaurants/veredas-grill.jpg",
+    "coordinates": {
+      "lat": -15.8099214,
+      "lng": -47.8898688
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Veredas%20Grill&query_place_id=ChIJ8TJTVrY6WpMRRglqhIYBucI",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.8099214,-47.8898688&navigate=yes"
+  },
+  {
+    "id": "fred-restaurante-asa-sul",
+    "name": "Fred Restaurante - Asa Sul",
+    "category": "Restaurante",
+    "neighborhood": "Asa Sul",
+    "status": "wishlist",
+    "description": "Restaurante alemão.",
+    "imageUrl": "/images/restaurants/fred-restaurante-asa-sul.jpg",
+    "mapLogoUrl": "/images/restaurants/fred-restaurante-asa-sul.jpg",
+    "coordinates": {
+      "lat": -15.8140124,
+      "lng": -47.8904708
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Fred%20Restaurante%20-%20Asa%20Sul&query_place_id=ChIJOTSFwNE6WpMRnlPsCItA3tU",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.8140124,-47.8904708&navigate=yes"
+  },
+  {
+    "id": "toro-parrilla",
+    "name": "Toro Parrilla",
+    "category": "Carnes",
+    "neighborhood": "Asa Sul",
+    "status": "wishlist",
+    "description": "Parrilla e carnes na brasa.",
+    "imageUrl": "/images/restaurants/toro-parrilla.jpg",
+    "mapLogoUrl": "/images/restaurants/toro-parrilla.jpg",
+    "coordinates": {
+      "lat": -15.806751,
+      "lng": -47.89367
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Toro%20Parrilla&query_place_id=ChIJ__-blc06WpMRgNPmreDMYM4",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.806751,-47.89367&navigate=yes"
+  },
+  {
+    "id": "fratello-uno-pizzaria-asa-sul",
+    "name": "Fratello Uno Pizzaria - Asa Sul",
+    "category": "Pizzaria",
+    "neighborhood": "Asa Sul",
+    "status": "wishlist",
+    "description": "Pizzaria.",
+    "imageUrl": "/images/restaurants/fratello-uno-pizzaria-asa-sul.jpg",
+    "mapLogoUrl": "/images/restaurants/fratello-uno-pizzaria-asa-sul.jpg",
+    "coordinates": {
+      "lat": -15.8070905,
+      "lng": -47.8928287
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Fratello%20Uno%20Pizzaria%20-%20Asa%20Sul&query_place_id=ChIJk-wJx8Q6WpMRn4dsSvIxLP8",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.8070905,-47.8928287&navigate=yes"
+  },
+  {
+    "id": "solo-ristorante",
+    "name": "Solo Ristorante",
+    "category": "Italiana",
+    "neighborhood": "Asa Sul",
+    "status": "wishlist",
+    "description": "Cozinha italiana.",
+    "imageUrl": "/images/restaurants/solo-ristorante.jpg",
+    "mapLogoUrl": "/images/restaurants/solo-ristorante.jpg",
+    "coordinates": {
+      "lat": -15.8091411,
+      "lng": -47.8855201
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Solo%20Ristorante&query_place_id=ChIJM3xkAaQ7WpMRk_AWAYCLMb8",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.8091411,-47.8855201&navigate=yes"
+  },
+  {
+    "id": "l-amour-du-pain",
+    "name": "L'amour du Pain",
+    "category": "Cafeteria",
+    "neighborhood": "Asa Sul",
+    "status": "wishlist",
+    "description": "Café e pães.",
+    "imageUrl": "/images/restaurants/l-amour-du-pain.jpg",
+    "mapLogoUrl": "/images/restaurants/l-amour-du-pain.jpg",
+    "coordinates": {
+      "lat": -15.8311092,
+      "lng": -47.9239434
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=L'amour%20du%20Pain&query_place_id=ChIJ22cAJP8vWpMRYK_KAMzPBF0",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.8311092,-47.9239434&navigate=yes"
+  },
+  {
+    "id": "cantina-da-massa",
+    "name": "Cantina da Massa",
+    "category": "Italiana",
+    "neighborhood": "Asa Sul",
+    "status": "wishlist",
+    "description": "Cozinha italiana.",
+    "imageUrl": "/images/restaurants/cantina-da-massa.jpg",
+    "mapLogoUrl": "/images/restaurants/cantina-da-massa.jpg",
+    "coordinates": {
+      "lat": -15.8034147,
+      "lng": -47.892114
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Cantina%20Massa&query_place_id=ChIJX866T-c6WpMR-ULNovcqxuA",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.8034147,-47.892114&navigate=yes"
+  },
+  {
+    "id": "resenha-bar-e-restaurante",
+    "name": "Resenha Bar e Restaurante",
+    "category": "Restaurante",
+    "neighborhood": "Asa Sul",
+    "status": "wishlist",
+    "description": "Restaurante de cozinha variada.",
+    "imageUrl": "/images/restaurants/resenha-bar-e-restaurante.jpg",
+    "mapLogoUrl": "/images/restaurants/resenha-bar-e-restaurante.jpg",
+    "coordinates": {
+      "lat": -15.8274332,
+      "lng": -47.9057496
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Resenha%20Bar%20e%20Restaurante&query_place_id=ChIJe8Sc4EslWpMRwwWEW5_rbFs",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.8274332,-47.9057496&navigate=yes"
+  },
+  {
+    "id": "nino-cucina-brasilia",
+    "name": "Nino Cucina - Brasília",
+    "category": "Italiana",
+    "neighborhood": "Asa Sul",
+    "status": "wishlist",
+    "description": "Cozinha italiana.",
+    "imageUrl": "/images/restaurants/nino-cucina-brasilia.jpg",
+    "mapLogoUrl": "/images/restaurants/nino-cucina-brasilia.jpg",
+    "coordinates": {
+      "lat": -15.8095625,
+      "lng": -47.8849864
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Nino%20Cucina%20-%20Bras%C3%ADlia&query_place_id=ChIJ17a3NGQ7WpMRJ0hSZOKK4fg",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.8095625,-47.8849864&navigate=yes"
+  },
+  {
+    "id": "praline-confeitaria-suica",
+    "name": "Praliné Confeitaria Suíça",
+    "category": "Sobremesas",
+    "neighborhood": "Asa Sul",
+    "status": "wishlist",
+    "description": "Confeitaria suíça.",
+    "imageUrl": "/images/restaurants/praline-confeitaria-suica.jpg",
+    "mapLogoUrl": "/images/restaurants/praline-confeitaria-suica.jpg",
+    "coordinates": {
+      "lat": -15.8142404,
+      "lng": -47.8947334
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Pralin%C3%A9%20Confeitaria%20Su%C3%AD%C3%A7a&query_place_id=ChIJw1HK2M06WpMRVhWMMbm4HeA",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.8142404,-47.8947334&navigate=yes"
+  },
+  {
+    "id": "dudu-bar",
+    "name": "Dudu Bar",
+    "category": "Bar",
+    "neighborhood": "Asa Sul",
+    "status": "wishlist",
+    "description": "Bar com petiscos e bebidas.",
+    "imageUrl": "/images/restaurants/dudu-bar.jpg",
+    "mapLogoUrl": "/images/restaurants/dudu-bar.jpg",
+    "coordinates": {
+      "lat": -15.8035997,
+      "lng": -47.8924105
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Dudu%20Bar&query_place_id=ChIJQ0r-0tw6WpMRMyWKgO7bQ6I",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.8035997,-47.8924105&navigate=yes"
+  },
+  {
+    "id": "uk-music-hall",
+    "name": "UK Music Hall",
+    "category": "Bar",
+    "neighborhood": "Asa Sul",
+    "status": "wishlist",
+    "description": "Bar com música ao vivo.",
+    "imageUrl": "/images/restaurants/uk-music-hall.jpg",
+    "mapLogoUrl": "/images/restaurants/uk-music-hall.jpg",
+    "coordinates": {
+      "lat": -15.8268409,
+      "lng": -47.9066055
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=UK%20Music%20Hall&query_place_id=ChIJQaO480slWpMRSMfACoYMHz4",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.8268409,-47.9066055&navigate=yes"
+  },
+  {
+    "id": "boa-praca",
+    "name": "Boa Praça",
+    "category": "Bar",
+    "neighborhood": "Asa Sul",
+    "status": "wishlist",
+    "description": "Bar com petiscos e bebidas.",
+    "imageUrl": "/images/restaurants/boa-praca.jpg",
+    "mapLogoUrl": "/images/restaurants/boa-praca.jpg",
+    "coordinates": {
+      "lat": -15.8048622,
+      "lng": -47.8846569
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Boa%20Pra%C3%A7a&query_place_id=ChIJV0FJvHY7WpMRQ8DUl_eL4oA",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.8048622,-47.8846569&navigate=yes"
+  },
+  {
+    "id": "la-boulangerie",
+    "name": "La Boulangerie",
+    "category": "Padaria",
+    "neighborhood": "Asa Sul",
+    "status": "wishlist",
+    "description": "Padaria e confeitaria.",
+    "imageUrl": "/images/restaurants/la-boulangerie.jpg",
+    "mapLogoUrl": "/images/restaurants/la-boulangerie.jpg",
+    "coordinates": {
+      "lat": -15.8122799,
+      "lng": -47.9009834
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=La%20Boulangerie&query_place_id=ChIJn-GIFcY6WpMRWgo2PlrSe_M",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.8122799,-47.9009834&navigate=yes"
+  },
+  {
+    "id": "new-mercadito-bar-e-restaurante",
+    "name": "New Mercadito Bar e Restaurante",
+    "category": "Pub",
+    "neighborhood": "Asa Sul",
+    "status": "wishlist",
+    "description": "Gastropub.",
+    "imageUrl": "/images/restaurants/new-mercadito-bar-e-restaurante.jpg",
+    "mapLogoUrl": "/images/restaurants/new-mercadito-bar-e-restaurante.jpg",
+    "coordinates": {
+      "lat": -15.8041946,
+      "lng": -47.8856705
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=New%20Mercadito%20Bar%20e%20Restaurante&query_place_id=ChIJ2eGMJNk6WpMR4HyKW_uDtCc",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.8041946,-47.8856705&navigate=yes"
+  },
+  {
+    "id": "aroma-brasilia",
+    "name": "Aroma Brasília",
+    "category": "Restaurante",
+    "neighborhood": "Asa Sul",
+    "status": "wishlist",
+    "description": "Restaurante mais refinado.",
+    "imageUrl": "/images/restaurants/aroma-brasilia.jpg",
+    "mapLogoUrl": "/images/restaurants/aroma-brasilia.jpg",
+    "coordinates": {
+      "lat": -15.8185859,
+      "lng": -47.8958338
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Aroma%20Bras%C3%ADlia&query_place_id=ChIJOwRurDw7WpMRkEba6aHD8Oo",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.8185859,-47.8958338&navigate=yes"
+  },
+  {
+    "id": "bsb-grill-sul",
+    "name": "BSB Grill Sul",
+    "category": "Churrascaria",
+    "neighborhood": "Asa Sul",
+    "status": "wishlist",
+    "description": "Churrasco e carnes.",
+    "imageUrl": "/images/restaurants/bsb-grill-sul.jpg",
+    "mapLogoUrl": "/images/restaurants/bsb-grill-sul.jpg",
+    "coordinates": {
+      "lat": -15.8314453,
+      "lng": -47.9114064
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=BSB%20Grill%20Sul&query_place_id=ChIJ_4855FElWpMRXcvkgGBto8U",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.8314453,-47.9114064&navigate=yes"
+  },
+  {
+    "id": "koji-asa-sul",
+    "name": "Koji - Asa Sul",
+    "category": "Japonesa",
+    "neighborhood": "Asa Sul",
+    "status": "wishlist",
+    "description": "Culinária japonesa (sushi e cia).",
+    "imageUrl": "/images/restaurants/koji-asa-sul.jpg",
+    "mapLogoUrl": "/images/restaurants/koji-asa-sul.jpg",
+    "coordinates": {
+      "lat": -15.818771,
+      "lng": -47.8953908
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Koji%3A%20Culin%C3%A1ria%20japonesa%2C%20Rod%C3%ADzio%2C%20Sushi%2C%20Sashimi%2C%20Temaki%2C%20Delivery%2C%20Asa%20Sul&query_place_id=ChIJN6CB6Mw6WpMRM197lG8iU-U",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.818771,-47.8953908&navigate=yes"
+  },
+  {
+    "id": "vert-cafe",
+    "name": "Vert Café",
+    "category": "Cafeteria",
+    "neighborhood": "Asa Sul",
+    "status": "wishlist",
+    "description": "Cafeteria pra um bom café.",
+    "imageUrl": "/images/restaurants/vert-cafe.jpg",
+    "mapLogoUrl": "/images/restaurants/vert-cafe.jpg",
+    "coordinates": {
+      "lat": -15.8090279,
+      "lng": -47.8857016
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Vert%20Caf%C3%A9&query_place_id=ChIJA1nTiO87WpMRCISMPHl-vz8",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.8090279,-47.8857016&navigate=yes"
+  },
+  {
+    "id": "estacao-102",
+    "name": "Estação 102",
+    "category": "Bar",
+    "neighborhood": "Asa Sul",
+    "status": "wishlist",
+    "description": "Bar com petiscos e bebidas.",
+    "imageUrl": "/images/restaurants/estacao-102.jpg",
+    "mapLogoUrl": "/images/restaurants/estacao-102.jpg",
+    "coordinates": {
+      "lat": -15.8049833,
+      "lng": -47.8901288
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Esta%C3%A7%C3%A3o%20102&query_place_id=ChIJWyXtfds6WpMRTW6h3WrXbbA",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.8049833,-47.8901288&navigate=yes"
+  },
+  {
+    "id": "palomina-wine-bar",
+    "name": "Palomina Wine Bar",
+    "category": "Bar",
+    "neighborhood": "Asa Sul",
+    "status": "wishlist",
+    "description": "Bar de vinhos.",
+    "imageUrl": "/images/restaurants/palomina-wine-bar.jpg",
+    "mapLogoUrl": "/images/restaurants/palomina-wine-bar.jpg",
+    "coordinates": {
+      "lat": -15.8145201,
+      "lng": -47.8899522
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Palomina%20Wine%20Bar%3A%20Vinhos%2C%20Adega%2C%20Petiscos%2C%20Drinks%2C%20Delivery%2C%20Asa%20Sul&query_place_id=ChIJrT8mGvg7WpMRIGfJVrUKUjg",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.8145201,-47.8899522&navigate=yes"
+  },
+  {
+    "id": "jijoca-frutos-do-mar",
+    "name": "Jijoca Frutos do Mar",
+    "category": "Restaurante",
+    "neighborhood": "Asa Sul",
+    "status": "wishlist",
+    "description": "Restaurante de frutos do mar.",
+    "imageUrl": "/images/restaurants/jijoca-frutos-do-mar.jpg",
+    "mapLogoUrl": "/images/restaurants/jijoca-frutos-do-mar.jpg",
+    "coordinates": {
+      "lat": -15.8088239,
+      "lng": -47.8855882
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Restaurante%20Jijoca%20Br%20Frutos%20do%20Mar%20Bras%C3%ADlia%20DF&query_place_id=ChIJY911DDo7WpMR1w_SyCNnRgI",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.8088239,-47.8855882&navigate=yes"
+  },
+  {
+    "id": "castalia-artesanal-asa-sul",
+    "name": "Castália Artesanal Asa Sul",
+    "category": "Cafeteria",
+    "neighborhood": "Asa Sul",
+    "status": "wishlist",
+    "description": "Cafeteria pra um bom café.",
+    "imageUrl": "/images/restaurants/castalia-artesanal-asa-sul.jpg",
+    "mapLogoUrl": "/images/restaurants/castalia-artesanal-asa-sul.jpg",
+    "coordinates": {
+      "lat": -15.8077805,
+      "lng": -47.8967296
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Cast%C3%A1lia%20Artesanal%20Asa%20Sul&query_place_id=ChIJl6xdKrY7WpMRL6mVGwQ0Tbg",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.8077805,-47.8967296&navigate=yes"
+  },
+  {
+    "id": "sushi-san-experience",
+    "name": "Sushi San Experience",
+    "category": "Japonesa",
+    "neighborhood": "Asa Sul",
+    "status": "wishlist",
+    "description": "Culinária japonesa (sushi e cia).",
+    "imageUrl": "/images/restaurants/sushi-san-experience.jpg",
+    "mapLogoUrl": "/images/restaurants/sushi-san-experience.jpg",
+    "coordinates": {
+      "lat": -15.8111768,
+      "lng": -47.8980772
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Sushi%20San%20Experience&query_place_id=ChIJF04D3aA7WpMRMXxB77-q6d8",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.8111768,-47.8980772&navigate=yes"
+  },
+  {
+    "id": "ludoteca-bgc",
+    "name": "Ludoteca BGC",
+    "category": "Jogos",
+    "neighborhood": "Asa Sul",
+    "status": "wishlist",
+    "description": "Ludoteca com jogos de tabuleiro.",
+    "imageUrl": "/images/restaurants/ludoteca-bgc.jpg",
+    "mapLogoUrl": "/images/restaurants/ludoteca-bgc.jpg",
+    "coordinates": {
+      "lat": -15.819414,
+      "lng": -47.8997061
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Ludoteca%20BGC&query_place_id=ChIJ15nLgwAwWpMRY1whwD29ZSo",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.819414,-47.8997061&navigate=yes"
+  },
+  {
+    "id": "verona-ristorante-brasilia",
+    "name": "Verona Ristorante Brasília",
+    "category": "Italiana",
+    "neighborhood": "Asa Sul",
+    "status": "wishlist",
+    "description": "Cozinha italiana.",
+    "imageUrl": "/images/restaurants/verona-ristorante-brasilia.jpg",
+    "mapLogoUrl": "/images/restaurants/verona-ristorante-brasilia.jpg",
+    "coordinates": {
+      "lat": -15.8085781,
+      "lng": -47.8858646
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Verona%20Ristorante%20Bras%C3%ADlia&query_place_id=ChIJE3h9b-k7WpMR-7zhMRN5HIo",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.8085781,-47.8858646&navigate=yes"
+  },
+  {
+    "id": "soban-korean-cuisine",
+    "name": "Soban Korean Cuisine",
+    "category": "Coreana",
+    "neighborhood": "Asa Sul",
+    "status": "wishlist",
+    "description": "Comida coreana.",
+    "imageUrl": "/images/restaurants/soban-korean-cuisine.jpg",
+    "mapLogoUrl": "/images/restaurants/soban-korean-cuisine.jpg",
+    "coordinates": {
+      "lat": -15.8236323,
+      "lng": -47.9129331
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Soban%20Korean%20Cuisine&query_place_id=ChIJ4QzqyOE7WpMRRwThjFegbLk",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.8236323,-47.9129331&navigate=yes"
+  },
+  {
+    "id": "cafe-angelita-bistro",
+    "name": "Café Angelita - Bistrô",
+    "category": "Cafeteria",
+    "neighborhood": "Asa Sul",
+    "status": "wishlist",
+    "description": "Café e bistrô.",
+    "imageUrl": "/images/restaurants/cafe-angelita-bistro.jpg",
+    "mapLogoUrl": "/images/restaurants/cafe-angelita-bistro.jpg",
+    "coordinates": {
+      "lat": -15.8233504,
+      "lng": -47.9009292
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Caf%C3%A9%20Angelita%20-%20Bistr%C3%B4&query_place_id=ChIJWV2m9KwlWpMRkPcKAQ7MVUY",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.8233504,-47.9009292&navigate=yes"
+  },
+  {
+    "id": "jacket-cafe-106-sul",
+    "name": "Jacket Café - 106 Sul",
+    "category": "Cafeteria",
+    "neighborhood": "Asa Sul",
+    "status": "wishlist",
+    "description": "Cafeteria pra um bom café.",
+    "imageUrl": "/images/restaurants/jacket-cafe-106-sul.jpg",
+    "mapLogoUrl": "/images/restaurants/jacket-cafe-106-sul.jpg",
+    "coordinates": {
+      "lat": -15.8112818,
+      "lng": -47.8979883
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Jacket%20Caf%C3%A9%20-%20106%20Sul&query_place_id=ChIJ5ehZA3o7WpMRQB4MK3ug5u0",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.8112818,-47.8979883&navigate=yes"
+  },
+  {
+    "id": "lake-s-restaurante-asa-sul",
+    "name": "Lake's Restaurante - Asa Sul",
+    "category": "Restaurante",
+    "neighborhood": "Asa Sul",
+    "status": "wishlist",
+    "description": "Restaurante de cozinha variada.",
+    "imageUrl": "/images/restaurants/lake-s-restaurante-asa-sul.jpg",
+    "mapLogoUrl": "/images/restaurants/lake-s-restaurante-asa-sul.jpg",
+    "coordinates": {
+      "lat": -15.8090459,
+      "lng": -47.8853296
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Lake's%20Restaurante%20Asa%20Sul%3A%20Feijoada%2C%20Massa%2C%20Risoto%2C%20Drinks%2C%20Vinho%20Bras%C3%ADlia%20DF&query_place_id=ChIJoRzwddc6WpMRKRpG9UMu14A",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.8090459,-47.8853296&navigate=yes"
+  },
+  {
+    "id": "a-mano",
+    "name": "A Mano",
+    "category": "Italiana",
+    "neighborhood": "Asa Sul",
+    "status": "wishlist",
+    "description": "Cozinha italiana.",
+    "imageUrl": "/images/restaurants/a-mano.jpg",
+    "mapLogoUrl": "/images/restaurants/a-mano.jpg",
+    "coordinates": {
+      "lat": -15.8276439,
+      "lng": -47.906049
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=A%20Mano&query_place_id=ChIJiekZcws7WpMRKtQzU9pbuhY",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.8276439,-47.906049&navigate=yes"
+  },
+  {
+    "id": "vinnys",
+    "name": "Vinnys",
+    "category": "Pizzaria",
+    "neighborhood": "Asa Sul",
+    "status": "wishlist",
+    "description": "Pizza napoletana.",
+    "imageUrl": "/images/restaurants/vinnys.jpg",
+    "mapLogoUrl": "/images/restaurants/vinnys.jpg",
+    "coordinates": {
+      "lat": -15.8144622,
+      "lng": -47.8945853
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Vinnys&query_place_id=ChIJT6dZEMY6WpMRyv6htPRCVRg",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.8144622,-47.8945853&navigate=yes"
+  },
+  {
+    "id": "hamburgueria-bullguer",
+    "name": "Hamburgueria Bullguer",
+    "category": "Hamburguer",
+    "neighborhood": "Asa Sul",
+    "status": "wishlist",
+    "description": "Hamburgueria.",
+    "imageUrl": "/images/restaurants/hamburgueria-bullguer.jpg",
+    "mapLogoUrl": "/images/restaurants/hamburgueria-bullguer.jpg",
+    "coordinates": {
+      "lat": -15.8270467,
+      "lng": -47.906074
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Hamburgueria%20Bullguer&query_place_id=ChIJrWuc_lclWpMRcYGqHMJBuhk",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.8270467,-47.906074&navigate=yes"
+  },
+  {
+    "id": "maggiore-doceria",
+    "name": "Maggiore Doceria",
+    "category": "Cafeteria",
+    "neighborhood": "Asa Sul",
+    "status": "wishlist",
+    "description": "Doceria e cafeteria.",
+    "imageUrl": "/images/restaurants/maggiore-doceria.jpg",
+    "mapLogoUrl": "/images/restaurants/maggiore-doceria.jpg",
+    "coordinates": {
+      "lat": -15.8099676,
+      "lng": -47.8893694
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Maggiore%20Doceria&query_place_id=ChIJhWhUzHE7WpMRzJt8GoYFvuA",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.8099676,-47.8893694&navigate=yes"
+  },
+  {
+    "id": "engenho-408-sul-restaurante",
+    "name": "Engenho 408 sul Restaurante",
+    "category": "Restaurante",
+    "neighborhood": "Asa Sul",
+    "status": "wishlist",
+    "description": "Restaurante orgânico.",
+    "imageUrl": "/images/restaurants/engenho-408-sul-restaurante.jpg",
+    "mapLogoUrl": "/images/restaurants/engenho-408-sul-restaurante.jpg",
+    "coordinates": {
+      "lat": -15.822471,
+      "lng": -47.901181
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Engenho%20408%20sul%20Restaurante&query_place_id=ChIJkS1NRDUlWpMRflmIwZWDWzs",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.822471,-47.901181&navigate=yes"
+  },
+  {
+    "id": "maria-amelia-cafeteria-e-doceria-asa-sul",
+    "name": "Maria Amélia Cafeteria e Doceria - Asa Sul",
+    "category": "Cafeteria",
+    "neighborhood": "Asa Sul",
+    "status": "wishlist",
+    "description": "Cafeteria e doceria.",
+    "imageUrl": "/images/restaurants/maria-amelia-cafeteria-e-doceria-asa-sul.jpg",
+    "mapLogoUrl": "/images/restaurants/maria-amelia-cafeteria-e-doceria-asa-sul.jpg",
+    "coordinates": {
+      "lat": -15.8148255,
+      "lng": -47.9071216
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Maria%20Am%C3%A9lia%20Cafeteria%20e%20Doceria%20-%20Asa%20Sul&query_place_id=ChIJCT0AtbA6WpMR8lHYtbc1wnY",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.8148255,-47.9071216&navigate=yes"
+  },
+  {
+    "id": "moca-cafe",
+    "name": "Möca Café",
+    "category": "Cafeteria",
+    "neighborhood": "Asa Sul",
+    "status": "wishlist",
+    "description": "Cafeteria pra um bom café.",
+    "imageUrl": "/images/restaurants/moca-cafe.jpg",
+    "mapLogoUrl": "/images/restaurants/moca-cafe.jpg",
+    "coordinates": {
+      "lat": -15.8146631,
+      "lng": -47.8947188
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=M%C3%B6ca%20Caf%C3%A9&query_place_id=ChIJT-uASF87WpMRcsJbZ-ZHbMc",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.8146631,-47.8947188&navigate=yes"
+  },
+  {
+    "id": "eye-patch-panda",
+    "name": "Eye Patch Panda",
+    "category": "Bar",
+    "neighborhood": "Asa Sul",
+    "status": "wishlist",
+    "description": "Bar com petiscos e bebidas.",
+    "imageUrl": "/images/restaurants/eye-patch-panda.jpg",
+    "mapLogoUrl": "/images/restaurants/eye-patch-panda.jpg",
+    "coordinates": {
+      "lat": -15.8243504,
+      "lng": -47.9217904
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Eye%20Patch%20Panda&query_place_id=ChIJsfsAgKo6WpMR79swKl8tBUM",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.8243504,-47.9217904&navigate=yes"
+  },
+  {
+    "id": "bu-te-quim",
+    "name": "Bu.té.quim",
+    "category": "Bar",
+    "neighborhood": "Asa Sul",
+    "status": "wishlist",
+    "description": "Bar com petiscos e bebidas.",
+    "imageUrl": "/images/restaurants/bu-te-quim.jpg",
+    "mapLogoUrl": "/images/restaurants/bu-te-quim.jpg",
+    "coordinates": {
+      "lat": -15.8113942,
+      "lng": -47.9017433
+    },
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Bu.t%C3%A9.quim&query_place_id=ChIJ6zs8jh07WpMRlGxKWrJMPgc",
+    "wazeUrl": "https://www.waze.com/ul?ll=-15.8113942,-47.9017433&navigate=yes"
   }
 ]
